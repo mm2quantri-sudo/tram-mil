@@ -79,3 +79,5 @@ body[data-cung^=canh][data-m=jarvis] #ve{transform-origin:var(--hx,50%) var(--hy
 #cung::before{content:'';position:absolute;inset:0;background:#02080C;opacity:0;transition:opacity .35s}body[data-cung=gon] #cung::before{opacity:.86}
 @media(max-width:759px){#sao{left:calc(max(16px,env(safe-area-inset-left)) - 6px);top:calc(env(safe-area-inset-top) + 3px);width:68px;padding-left:6px}#sao img{width:42px;height:30px}#sao svg{left:35px;top:1px;width:24px;height:24px}#sao b{left:1px;bottom:-7px}}
 @media(prefers-reduced-motion:reduce){#sao svg{animation:none}}
+
+#form #amtl .chongiong{display:grid;grid-template-columns:1fr 1fr 1.45fr;gap:6px}#form #amtl .chongiong button{padding:0 10px;justify-items:center;text-align:center}#form #amtl .chongiong button::before{display:none}#form #amtl .chongiong button[aria-pressed=true]{background:var(--chu);color:var(--nen);border-color:var(--chu)}#amtl [hidden]{display:none!important}
