@@ -1,0 +1,6 @@
+// Giữ sẵn giao diện trong máy để mở nhanh; số liệu luôn lấy mới từ trạm. Đổi số phiên bản khi cập nhật.
+const BAN = 'tram-mil-1', TEP = ["./", "app.js", "coast.js", "hinh.js", "index.html", "kieu.css", "logo.js", "logo.svg", "loi.js", "manifest.webmanifest", "mil-agent.js", "mil-arch.js", "mil-core.js", "mil-earth.js", "mil-noel.js", "nha.js", "so.js", "three.min.js", "xuong.js", "icon-192.png", "icon-512.png"];
+self.addEventListener('install', (e) => { e.waitUntil(caches.open(BAN).then((c) => c.addAll(TEP)).then(() => self.skipWaiting())); });
+self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== BAN).map((x) => caches.delete(x)))).then(() => self.clients.claim())); });
+// giao diện: lấy bản mới trên mạng trước, mất mạng thì dùng bản đã giữ
+self.addEventListener('fetch', (e) => { const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin) return; e.respondWith(fetch(e.request).then((r) => { if (r.ok) { const b = r.clone(); caches.open(BAN).then((c) => c.put(e.request, b)); } return r; }).catch(() => caches.match(e.request, { ignoreSearch: true }).then((r) => r || caches.match('./')))); });

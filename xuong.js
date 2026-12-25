@@ -1,0 +1,37 @@
+// Xưởng pixel: S = {bots, cong, thu, K, soi, chay, giao, gio, bx, ng, xong} do trạng thái máy quyết định. Chữ (bảng đèn, tên người) do app.js viết đè lên sau.
+function veXuong(cv, t, S) {
+    const c = cv.getContext('2d'), W = cv.width, H = cv.height, F = Math.floor(t * 8), BF = S.chay ? F : 0, o = (x, y, w, h, m) => { c.fillStyle = m; c.fillRect(Math.round(x), Math.round(y), w, h); };
+    const san = H - 28, bang = san - 6;
+    o(0, 0, W, H, '#1B1420'); for (let y = 0; y < san; y += 8) for (let x = (y / 8 % 2) * 8; x < W; x += 16) { o(x, y, 15, 1, '#241B2B'); o(x, y, 1, 7, '#241B2B'); }
+    // bảng đèn chạy chữ
+    o(0, 1, W, 12, '#4A3A52'); o(0, 2, W, 10, '#0C0608'); for (let x = 1; x < W; x += 2) for (let y = 3; y < 12; y += 2) o(x, y, 1, 1, '#1A0C0E');
+    // cửa sổ: sông Hàn, trời đổi theo giờ thật
+    const g = S.gio == null ? 21 : S.gio, dem = g < 5.5 || g >= 18.5, hh = !dem && (g < 6.5 || g >= 17), M = dem ? ['#0A1030', '#14204A', '#1C2B5E', '#223468', '#FFC94D', '#101A44', '#26397A'] : hh ? ['#C8553D', '#F0A458', '#4A2E52', '#5A3860', '#FFD98A', '#7A3E50', '#F0A458'] : ['#4E9BE0', '#9AD0F5', '#5C76A8', '#6C86B8', '#DFF0FF', '#2F78B8', '#8CC4EE'];
+    const bx = S.bx || 0, wx = 10, wy = 18, ww = (bx ? bx - 8 : W - 10) - wx, wh = san - 52; o(wx - 3, wy - 3, ww + 6, wh + 6, '#4A3A52'); o(wx, wy, ww, wh, M[0]); o(wx, wy + wh * .55, ww, Math.ceil(wh * .45), M[1]);
+    if (dem) { o(wx + ww - 24, wy + 5, 6, 6, '#F4EBD9'); o(wx + ww - 22, wy + 4, 5, 5, M[0]); } else { const sy = hh ? wy + Math.floor(wh * .45) : wy + 5; o(wx + ww - 27, sy, 8, 8, hh ? '#FFB24A' : '#FFE680'); o(wx + ww - 28, sy + 1, 10, 6, hh ? '#FFB24A' : '#FFE680'); }
+    if (dem) for (let i = 0; i < ww / 7; i++) if ((i * 7 + (F >> 3)) % 9) o(wx + (i * i * 37 + i * 91) % ww, wy + (i * i * 13 + i * 7) % Math.floor(wh * .5), 1, 1, i % 4 ? '#7C8CC8' : '#FFFFFF');
+    const nuoc = wy + wh - 13; for (let i = 0; i * 15 < ww; i++) { const h = Math.min(9 + (i * 37) % 22, nuoc - wy - 5), x = wx + i * 15; if (x + 12 > wx + ww) break; o(x, nuoc - h, 12, h, i % 2 ? M[2] : M[3]); for (let y = 3; y < h - 2; y += 4) for (let k = 2; k < 10; k += 3) if ((i * 5 + y * 3 + k) % 4 && !((i + y + k + (F >> 5)) % 11 === 0)) o(x + k, nuoc - h + y, 1, 2, M[4]); }
+    o(wx, nuoc, ww, 13, M[5]); for (let i = 0; i < ww / 5; i++) o(wx + (i * 31 + (F >> 1)) % (ww - 4), nuoc + 3 + (i * 7) % 9, 4, 1, i % 3 ? M[6] : '#FFC94D');
+    // bảng nhân sự trên tường: mặt, đèn đang nói chuyện, số bộ đã gửi
+    if (bx) { const n = S.ng.length, cw = Math.floor((W - bx - 8) / Math.max(n, 1)); o(bx, 17, W - bx - 6, 32, '#4A3A52'); o(bx + 1, 18, W - bx - 8, 30, '#201826'); S.ng.forEach((p, i) => { const x = bx + 1 + i * cw + (cw >> 1), nh = p.noi && F % 6 < 3 ? 1 : 0; o(x - 4, 21 - nh, 8, 3, p.toc); o(x - 3, 23 - nh, 6, 5, '#F2C9A0'); o(x - 2, 25 - nh, 1, 1, '#1B1420'); o(x + 1, 25 - nh, 1, 1, '#1B1420'); o(x - 5, 28, 10, 4, p.ao); if (p.noi) o(x + 5, 20, 2, 2, F % 4 < 2 ? '#5FE3A8' : '#1B1420'); for (let k = 0; k < p.tran; k++) o(x - Math.floor(p.tran * 2) + k * 4, 43, 3, 3, k < p.nop ? '#FFC94D' : '#3B2E44'); }); }
+    const cau = nuoc - 2; o(wx, cau, ww, 2, '#D9A23A'); for (let k = 0; k * 58 < ww; k++) for (let x = 0; x < 58; x++) { const xx = wx + k * 58 + x; if (xx >= wx + ww) break; const y = cau - Math.round(Math.sin(x / 57 * Math.PI) * Math.max(4, Math.min(17, wh - 16))); o(xx, y, 1, 2, (x + F) % 6 ? '#FFB62E' : '#FFF3C2'); if (x % 8 === 4) o(xx, y + 2, 1, cau - y - 2, '#8A6420'); }
+    // nền xưởng và băng chuyền
+    o(0, san, W, H - san, '#2A1E2E'); for (let x = 0; x < W; x += 20) o(x, san + 1, 1, H - san, '#362839'); o(0, san, W, 1, '#4A3A52');
+    o(0, bang, W, 6, '#3B4152'); o(0, bang, W, 1, '#7B849C'); for (let x = -8 + BF % 8; x < W; x += 8) o(x, bang + 3, 4, 1, '#1D2130');
+    const mil = (x, y, s, p) => { const D = '#C80000', T = '#8E0000', S = '#FF4A3C', nh = B[p].dang && (F >> 1) % 6 === p % 6 ? 1 : 0; y -= nh;
+      o(x + s, y, 19 * s, 8 * s, D); o(x, y + s, 20 * s, 7 * s, D); o(x + 2 * s, y, 17 * s, 1, S); for (let i = 0; i < 3; i++) { o(x + i * 7 * s, y + 8 * s, 6 * s, 10 * s + nh, D); o(x + i * 7 * s + 5 * s, y + 8 * s, s, 10 * s + nh, T); }
+      ['1111', '0001', '1111', '1000', '1111'].forEach((r, j) => [...r].forEach((v, i) => { if (v === '1') o(x + 20 * s + i * (s > 1 ? 2 : 1), y - 5 * (s > 1 ? 2 : 1) + j * (s > 1 ? 2 : 1), s > 1 ? 2 : 1, s > 1 ? 2 : 1, S); }));
+      const ngu = !B[p].dang, nham = ngu || (F + p * 11) % 34 < 2, lx = Math.round(Math.sin(t * .9 + p)); [4, 12].forEach(i => { if (nham) o(x + i * s, y + 4 * s, 4 * s, 1, '#FFFFFF'); else { o(x + i * s, y + 2 * s, 4 * s, 4 * s, '#FFFFFF'); o(x + i * s + s + lx, y + 3 * s, 2 * s, 2 * s, '#1B1420'); } }); };
+    const giay = (x, y, k) => { o(x, y, 14, 11, '#F4EBD9'); o(x + 10, y, 4, 3, '#CDBFA6'); o(x + 2, y + 3, 7, 1, '#7C89A8'); o(x + 2, y + 5, 10, 1, '#7C89A8'); o(x + 2, y + 7, 5, 1, '#7C89A8'); if (k) { o(x + 6, y + 4, 6, 1, '#E3170A'); o(x + 6, y + 8, 6, 1, '#E3170A'); o(x + 6, y + 4, 1, 5, '#E3170A'); o(x + 11, y + 4, 1, 5, '#E3170A'); } };
+    const B = S.bots, CG = S.cong, TH = S.thu;
+    B.forEach((b, i) => { mil(b.x, bang - 36, 2, i); if (b.dang && b.pct != null) { o(b.x - 1, bang - 54, 44, 5, '#0E0A12'); o(b.x, bang - 53, 42, 3, '#26303F'); o(b.x, bang - 53, Math.round(42 * b.pct / 100), 3, '#5FE3A8'); } if (!b.dang) for (let k = 0; k < 2; k++) { const u = (F / 14 + k * .5) % 1, zx = b.x + 14 + u * 10 + k * 2, zy = bang - 42 - u * 16; ['111', '001', '010', '100', '111'].forEach((r, j) => [...r].forEach((v, q) => v === '1' && o(zx + q, zy + j, 1, 1, u < .8 ? '#B9A9D8' : '#6A5A80'))); } });
+    B.forEach(b => { const x = b.x, y = bang - 20, d = Math.round(Math.sin(t * 3) * 2);
+      if (b.v === 'chat') { o(x + 34, y - 2, 9, 14, '#0E0E14'); o(x + 35, y, 7, 9, '#7CC4FF'); if (b.dang && F % 12 < 8) { o(x + 52, y - 32, 18, 11, '#FFFFFF'); o(x + 53, y - 21, 3, 2, '#FFFFFF'); for (let k = 0; k < 3; k++) if (F % 12 > k * 2) o(x + 56 + k * 4, y - 27, 2, 2, '#C80000'); } }
+      if (b.v === 'soi') { const mx = x + 30 + d; o(mx + 11, y + 11, 3, 3, '#D9A23A'); o(mx + 13, y + 13, 4, 4, '#D9A23A'); o(mx + 2, y, 9, 13, '#E8EEF5'); o(mx, y + 2, 13, 9, '#E8EEF5'); o(mx + 3, y + 2, 7, 9, '#5CA8E8'); o(mx + 4, y + 3, 2, 3, '#D8F0FF'); }
+      if (b.v === 'khoanh') { o(x + 38 + d, y + 1, 3, 11, '#FFC94D'); o(x + 38 + d, y + 12, 3, 2, '#F4EBD9'); o(x + 39 + d, y + 14, 1, 2, '#E3170A'); } });
+    const L = W + 40; for (let i = 0; i < Math.ceil(L / 46); i++) { const x = ((i * 46 + BF) % (Math.ceil(L / 46) * 46)) - 24; giay(x, bang - 11, x > S.K); }
+    // cổng quét
+    o(CG, bang - 34, 26, 7, '#59627A'); o(CG, bang - 34, 26, 1, '#9AA5BF'); o(CG, bang - 27, 4, 27, '#59627A'); o(CG + 22, bang - 27, 4, 27, '#454D62'); for (let k = 0; k < 5; k++) o(CG + 4 + k * 4, bang - 32, 2, 3, S.soi && (F >> 1) % 5 === k ? '#5FE3A8' : '#26303F'); if (S.soi) { const q = bang - 26 + (F * 2) % 24; o(CG + 4, q, 18, 1, '#FF5A4A'); o(CG + 4, q + 1, 18, 1, 'rgba(255,90,74,.35)'); }
+    if (TH) for (let i = 0; i < Math.min(S.xong || 0, 8); i++) o(TH - 16 + (i % 2), bang - 2 - i * 2, 12, 2, i % 2 ? '#CDBFA6' : '#F4EBD9');
+    if (TH) { o(TH, bang - 26, 22, 26, '#C80000'); o(TH, bang - 26, 22, 2, '#FF4A3C'); o(TH + 3, bang - 19, 16, 3, '#1B1420'); o(TH + 22, bang - 34 + (S.giao && F % 16 < 8 ? 0 : 5), 2, 14, '#D9A23A'); o(TH + 24, bang - 34 + (S.giao && F % 16 < 8 ? 0 : 5), 7, 5, '#FFC94D'); }
+  }
