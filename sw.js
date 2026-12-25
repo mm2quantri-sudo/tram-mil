@@ -1,5 +1,5 @@
 // Giữ sẵn giao diện trong máy để mở nhanh; số liệu luôn lấy mới từ trạm. Đổi số phiên bản khi cập nhật.
-const BAN = 'tram-mil-10', TEP = ["./", "am/ds.js", "app.js", "coast.js", "hinh.js", "index.html", "kieu.css", "logo.js", "logo.svg", "loi.js", "manifest.webmanifest", "mil-agent.js", "mil-arch.js", "mil-core.js", "mil-earth.js", "mil-noel.js", "nha.js", "so.js", "three.min.js", "xuong.js", "nao-192.png", "nao-512.png"];
+const BAN = 'tram-mil-11', TEP = ["./", "am/ds.js", "app.js", "coast.js", "hinh.js", "index.html", "kieu.css", "logo.js", "logo.svg", "loi.js", "manifest.webmanifest", "mil-agent.js", "mil-arch.js", "mil-core.js", "mil-earth.js", "mil-noel.js", "nha.js", "so.js", "three.min.js", "xuong.js", "nao-192.png", "nao-512.png"];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(BAN).then((c) => c.addAll(TEP)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== BAN && x.startsWith('tram-mil')).map((x) => caches.delete(x)))).then(() => self.clients.claim())); });
 // giao diện: lấy bản mới trên mạng trước, mất mạng thì dùng bản đã giữ
