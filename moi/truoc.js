@@ -2,4 +2,4 @@
 { const g = window.requestAnimationFrame.bind(window); window.MIL_CHAM = false; window.MIL_VE = g; window.requestAnimationFrame = (f) => window.MIL_CHAM ? (setTimeout(() => g(f), 115), 0) : g(f); }
 
 // 3 cảnh có menu mọc ra từ lõi dùng bản riêng trong moi/, app gốc vẫn dùng file cũ
-{ const d = Object.getOwnPropertyDescriptor(HTMLScriptElement.prototype, 'src'); Object.defineProperty(HTMLScriptElement.prototype, 'src', { ...d, set(u) { d.set.call(this, /^mil-(core|arch|earth|noel|nam2027)\.js$/.test(u) ? 'moi/' + u + '?v=26e' : u); } }); }
+{ const d = Object.getOwnPropertyDescriptor(HTMLScriptElement.prototype, 'src'); Object.defineProperty(HTMLScriptElement.prototype, 'src', { ...d, set(u) { d.set.call(this, /^mil-(core|arch|earth|noel|nam2027)\.js$/.test(u) ? 'moi/' + u + '?v=26f' : u); } }); }
