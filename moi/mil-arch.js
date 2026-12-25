@@ -686,8 +686,8 @@ void main(){gl_FragColor=vec4(tint,1.0);}`;
     }
     for (let j = 0; j < tracks; j++) {
       const factor = track(j);
-      arc(X, cy, rx * factor, ry * factor, 0, tau, ice, 0.17, slope, 260);
-      arc(X, cy, rx * factor, ry * factor, j + time * 0.035, 0.36, white, 0.67, slope, 48);
+      arc(X, cy, rx * factor, ry * factor, 0, tau, ice, 0.17 * (1 - (window.MilGoc ? MilGoc.h : 0)), slope, 260);
+      arc(X, cy, rx * factor, ry * factor, j + time * 0.035, 0.36, white, 0.67 * (1 - (window.MilGoc ? MilGoc.h : 0)), slope, 48);
     }
     tasks.forEach((task, i) => {
       const target = angle + (i * tau) / n;
@@ -826,6 +826,7 @@ void main(){gl_FragColor=vec4(tint,1.0);}`;
     U.origin.value.set(X, Y);
     U.tilt.value.set(mx, my);
     R *= 1 - (window.MilThu || 0);
+    { window.MilGoc0 = { X, Y, R }; const g = window.MilGoc; if (g && g.h > 0) { X += (g.x - X) * g.h; Y += (g.y - Y) * g.h; R += (g.r - R) * g.h; U.origin.value.set(X, Y); } }
     U.radius.value = R;
     orbits();
     layout(dt);

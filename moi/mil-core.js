@@ -561,7 +561,7 @@ void main(){
       (2.18 * Math.min(rx, ry)) / Math.max(n, 1)
     );
     const cy = Y;
-    arc(X, cy, rx, ry, 0, tau, ice, 0.135, 0, 200);
+    arc(X, cy, rx, ry, 0, tau, ice, 0.135 * (1 - (window.MilGoc ? MilGoc.h : 0)), 0, 200);
     tasks.forEach((task, i) => {
       const target = angle + (i * tau) / n;
       if (instant || task.angle === undefined) task.angle = target;
@@ -718,6 +718,7 @@ void main(){
     U.origin.value.set(X, Y);
     U.tilt.value.set(mx, my);
     R *= 1 - (window.MilThu || 0);
+    { window.MilGoc0 = { X, Y, R }; const g = window.MilGoc; if (g && g.h > 0) { X += (g.x - X) * g.h; Y += (g.y - Y) * g.h; R += (g.r - R) * g.h; U.origin.value.set(X, Y); } }
     U.radius.value = R;
     orbits();
     layout(dt);
