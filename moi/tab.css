@@ -81,3 +81,11 @@ body[data-cung^=canh][data-m=jarvis] #ve{transform-origin:var(--hx,50%) var(--hy
 @media(prefers-reduced-motion:reduce){#sao svg{animation:none}}
 
 #form #amtl .chongiong{display:grid;grid-template-columns:1fr 1fr 1.45fr;gap:6px}#form #amtl .chongiong button{padding:0 10px;justify-items:center;text-align:center}#form #amtl .chongiong button::before{display:none}#form #amtl .chongiong button[aria-pressed=true]{background:var(--chu);color:var(--nen);border-color:var(--chu)}#amtl [hidden]{display:none!important}
+
+/* tầng 2: chữ của khối tổng quan, khung do cảnh vẽ */
+#khois{position:absolute;inset:0;pointer-events:none}#cung .khoi{position:absolute;left:0;top:0;padding:13px 14px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;color:#EAFBFF;opacity:0;overflow:hidden}#cung .khoi>*{position:static;display:block;transform:none;text-shadow:0 0 8px #02080C,0 0 3px #02080C}#cung .khoi span{font-size:15px;font-weight:500;line-height:18px;color:#BFE9F2;transform:none}#cung .khoi strong{font:500 30px/36px Saira,'Be Vietnam Pro',sans-serif;color:#fff;margin:3px 0 1px;white-space:nowrap}#cung .khoi strong i{font:400 14px/1 'Be Vietnam Pro',sans-serif;color:#BFE9F2}#cung .khoi small{font:400 13.5px/18px 'Be Vietnam Pro',sans-serif;color:#A9DCE6}#cung .khoi.xau small{color:#FFB3A3}#cung .khoi:focus-visible{outline:2px solid #FFB454;outline-offset:3px}
+body.tutang #man{animation:tutang .5s ease-out!important}@keyframes tutang{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+#man .vetong{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:8px 0 -4px;padding:0 10px 0 0;border:0;background:none;color:#8FE3F5;font:500 15px 'Be Vietnam Pro',sans-serif}
+body[data-m=so] #cua{display:none}body[data-m=so][data-phu] main{visibility:hidden}
+body.tutang :is(#mc,#lg){opacity:0!important;transition:none!important}
+@media(max-width:759px){body[data-m=so] #hoimil{left:auto;top:auto;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));background:var(--do)}body[data-m=so] #hoimil svg{position:static;width:24px;height:24px;padding:0;background:none}}

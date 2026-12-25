@@ -654,8 +654,8 @@ void main(){gl_FragColor=vec4(tint,1.0);}`;
     }
     for (let j = 0; j < tracks; j++) {
       const factor = track(j);
-      arc(X, cy, rx * factor, ry * factor, 0, tau, ice, 0.32, slope, 260);
-      arc(X, cy, rx * factor, ry * factor, j + time * 0.035, 0.36, white, 0.67, slope, 48);
+      arc(X, cy, rx * factor, ry * factor, 0, tau, ice, 0.32 * (1 - (window.MilGoc ? MilGoc.h : 0)), slope, 260);
+      arc(X, cy, rx * factor, ry * factor, j + time * 0.035, 0.36, white, 0.67 * (1 - (window.MilGoc ? MilGoc.h : 0)), slope, 48);
     }
     tasks.forEach((task, i) => {
       const target = angle + (i * tau) / n;
@@ -810,7 +810,7 @@ void main(){gl_FragColor=vec4(tint,1.0);}`;
     U.voice.value += (level - U.voice.value) * (1 - Math.exp(-dt * 16));
     U.heat.value += ((mode === "loi" ? 1 : 0) - U.heat.value) * fade;
     const breath = sin(clock * 1.63 + time * 0.48) * 0.036 * pulse;
-    U.gain.value += (brightness * (1 + breath * 2 + level * 0.31) - U.gain.value) * fade;
+    U.gain.value += (brightness * (1 + breath * 2 + level * 0.31) * (window.MilGoc ? 1 - (1 - (portrait ? 0.54 : 0.34)) * MilGoc.h : 1) - U.gain.value) * fade;
     U.phase.value = clock;
     R = Math.min(W * (portrait ? 0.132 : 0.11), free() * (portrait ? 0.132 : 0.158));
     R *= 1 + breath + U.voice.value * (0.045 + 0.022 * sin(time * 24));
@@ -820,6 +820,7 @@ void main(){gl_FragColor=vec4(tint,1.0);}`;
     U.origin.value.set(X, Y);
     U.tilt.value.set(mx, my);
     R *= 1 - (window.MilThu || 0);
+    { window.MilGoc0 = { X, Y, R }; const g = window.MilGoc; if (g && g.h > 0) { X += (g.x - X) * g.h; Y += (g.y - Y) * g.h; R += (g.r - R) * g.h; U.origin.value.set(X, Y); } }
     U.radius.value = R;
     orbits();
     layout(dt);
