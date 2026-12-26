@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<base href="../"><title>Trạm Mil, bản cũ</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#020A10">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="nao-192.png">
+<link rel="apple-touch-icon" href="nao-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@300;400;500;600&family=VT323&family=Chakra+Petch:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="kieu.css">
+</head>
+<body data-m="jarvis">
+<div id="mc" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="ve" aria-hidden="true"></canvas>
+<canvas id="lg" aria-hidden="true"></canvas>
+<header>
+  <div class="ten"><img src="logo.svg" alt="Milimet Vuông" width="56" height="40"><h1>Mil AI</h1></div>
+  <div id="kieu" role="group" aria-label="Đổi giao diện"><button type="button" data-k="jarvis">Jarvis 1</button><button type="button" data-k="jarvis2">Jarvis 2</button><button type="button" data-k="earth">Earth</button><button type="button" data-k="arch">Archiverse</button><button type="button" data-k="agent">Agent</button><button type="button" data-k="noel">Noel</button><button type="button" data-k="pixel">Pixel</button><button type="button" data-k="so">Số liệu</button></div>
+  <div id="tt" data-k="cho"><i></i><span>Đang nối</span></div>
+  <button type="button" id="thu">Dừng trình diễn</button>
+  <button type="button" id="toan" hidden aria-label="Toàn màn hình"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V3h4M15 7V3h-4M3 11v4h4M15 11v4h-4"/></svg></button>
+</header>
+<main>
+  <div id="sanh"><div id="nhan"></div><section id="ct" hidden aria-live="polite"><h2></h2><ul></ul><button type="button">Đóng</button></section></div>
+  <div id="bang" hidden>
+    <div id="day"></div>
+    <section class="o" id="hd"><div class="dau"><h2></h2><b></b></div><canvas id="hinh" role="img" aria-label="Hình việc máy đang làm"></canvas><i><u></u></i><p></p><h3 id="mucten"></h3><div id="muc"><div><b></b>Nặng</div><div><b></b>Trung bình</div><div><b></b>Nhẹ</div></div></section>
+    <section class="o"><h2>AI đúng bao nhiêu</h2><div id="diem"></div><h2>Phiếu chấm</h2><ul id="phieu" class="ds"></ul></section>
+    <section class="o"><h2>Mil đang nói chuyện với</h2><ul id="truc" class="ds"></ul><h2>Vừa xảy ra</h2><ul id="vua"></ul></section>
+  </div>
+</main>
+<button type="button" id="molai" hidden aria-label="Mở lại khung Mil trả lời"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h14v10H9l-4 4v-4H4z"/></svg></button>
+<footer>
+  <section id="tra" hidden aria-label="Mil trả lời"><div id="tdau"><b>Mil</b><button type="button" id="monhom" aria-label="Chọn nhóm Zalo báo vào trạm"><svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.2"/><path d="M2 18c.4-3.4 2.6-5.2 6-5.2s5.600 1.800 6 5.200M14.500 5.200a3 3 0 0 1 0 5.600M16.500 13.200c2 .6 3.200 2.200 3.500 4.800"/></svg></button><button type="button" id="to" aria-label="Phóng to" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3h4v4M7 15H3v-4M15 3l-5 5M3 15l5-5"/></svg></button><button type="button" id="dongtra" aria-label="Đóng"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 4l10 10M14 4L4 14"/></svg></button></div>
+  <p id="loi" aria-live="polite"></p><ul id="ds" hidden></ul>
+  <div id="goiy" hidden><button type="button">Có gì mới ko?</button><button type="button">Còn gì chờ tôi quyết?</button><button type="button">Ai chấm tới đâu rồi?</button><button type="button">Hôm nay có những hẹn nào?</button></div>
+  <div id="quyet" hidden><button type="button" id="duyet">Duyệt</button><button type="button" id="sau">Để sau</button><button type="button" id="nhanlai">Nhắn lại</button></div></section>
+  <section id="tin" hidden aria-label="Nhật ký trạm"><h2><i></i>Nhật ký trạm<span>Trực tiếp</span></h2><ul></ul></section>
+  <form id="form"><button type="button" id="moso" aria-label="Xem lại đoạn chat với Mil" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h9"/></svg></button><label for="go" class="an">Nhắn Mil</label><input id="go" type="text" placeholder="Nhắn Mil..." autocomplete="off"><button type="button" id="loa" aria-label="Âm thanh" aria-pressed="true" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5v5h3.5L11 17V5L6.5 8.5z"/><path class="s" d="M14.5 8a4.2 4.2 0 0 1 0 6M17 5.5a7.8 7.8 0 0 1 0 11"/><path class="x" d="M15 8.5l5 5M20 8.5l-5 5"/></svg></button><div id="amtl" hidden><button type="button" data-a="hu">Tiếng hiệu ứng</button><button type="button" data-a="nen">Nhạc nền</button><button type="button" data-a="giong">Giọng của trạm</button><button type="button" data-a="ngam">Đọc cả khi thoát app</button><button type="button" data-a="rieng">Dùng giọng riêng của Mil</button><button type="button" class="mnhom">Chọn nhóm Zalo báo tin</button></div><button type="button" id="mic" aria-label="Nhập bằng giọng nói" aria-pressed="false" hidden><svg width="18" height="22" viewBox="0 0 22 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="7" y="2" width="8" height="13" rx="4"/><path d="M3 12a8 8 0 0 0 16 0M11 20v4M7 24h8"/></svg></button><button type="submit" aria-label="Gửi"><svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 19V3M4 10l7-7 7 7"/></svg></button></form>
+  <div id="phu"><button type="button" id="cai" hidden>Cài thành app</button></div>
+</footer>
+<div id="khoa" hidden role="dialog" aria-label="Nhập khóa"><form><h2>Nhập khóa cho máy này</h2><p>Dán nguyên đường link Trạm Mil (có đoạn #k=...) vào đây. Chỉ cần làm 1 lần.</p><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Khóa hoặc đường link" placeholder="Dán link hoặc khóa"><div><button type="submit">Mở trạm</button><button type="button">Để sau</button></div></form></div>
+<div id="nhomz" hidden role="dialog" aria-label="Nhóm Zalo báo vào trạm"><div><h2>Nhóm Zalo báo vào trạm</h2><p>Nhóm bật thì tin mới hiện ở trạm và được đọc ra.</p><input type="search" placeholder="Tìm nhóm" aria-label="Tìm nhóm" autocomplete="off"><ul></ul><button type="button" class="dong">Đóng</button></div></div>
+<div id="khoi" aria-hidden="true"><b>MIL.AI</b><span>Nối máy văn phòng</span><span>Nạp 3 lượt soi, khoanh lỗi, phiếu chấm</span><span>Mở kênh Zalo</span><span>Sẵn sàng</span></div>
+<script src="logo.js"></script><script src="nha.js"></script><script src="hinh.js"></script><script src="loi.js"></script><script src="xuong.js"></script><script src="so.js"></script><script src="am/ds.js"></script><script src="app.js"></script>
+</body>
+</html>
