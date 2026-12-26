@@ -1,0 +1,21 @@
+/* Giao diện Ngày xưa: chữ mực trên giấy, chữ kem trên gỗ, không viền sáng, không bóng mờ */
+body[data-m=xua]:not([data-phu]){--nen:#2B1A0F;--chu:#F3E6C8;--mo:#D3BE97;--nong:#E9B45F;--dam:#9E2B1C;--vien:rgba(243,230,200,.26);--tam:rgba(43,26,15,.82);--bo:3px;--phong:'Be Vietnam Pro',system-ui,sans-serif;background:#2B1A0F}
+body[data-m=xua]:not([data-phu]) #gl,body[data-m=xua]:not([data-phu]) #lg{display:none}
+#xua{position:fixed;inset:0;z-index:2;pointer-events:none;font-family:'Be Vietnam Pro',system-ui,sans-serif}#xua[hidden]{display:none}
+#xua .ngan button{position:absolute;left:0;top:0;display:flex;align-items:flex-start;justify-content:center;gap:6px;padding:7px 2px 0;border:0;background:none;color:#F3E6C8;font:500 14px/1.2 'Be Vietnam Pro',system-ui,sans-serif;text-shadow:0 1px 1px rgba(20,8,0,.8);pointer-events:none}
+#xua .ngan b{font-weight:500}#xua .ngan i{font-style:normal;color:#FFC97A}
+#xua .to{position:absolute;left:0;top:0;padding:14px 16px;color:#35200F;overflow:auto;pointer-events:none;display:flex;flex-direction:column;gap:8px}#xua .to[hidden]{display:none}
+#xua .to small{font-size:14px;color:#7A2A18}#xua .to p{font-size:17px;line-height:1.45;white-space:pre-line;margin:0;overflow:auto}
+#xua .nut{display:flex;gap:18px;margin-top:auto}#xua .nut button{pointer-events:auto;min-height:44px;padding:0 2px;border:0;background:none;color:#35200F;font:500 15px 'Be Vietnam Pro',system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+body[data-m=xua]:not([data-phu]) #form{background:#3A2415;border-radius:3px}
+body[data-m=xua]:not([data-phu]) #tra{background:#EBDCB8;color:#35200F;--chu:#35200F;--mo:#6A4A2C;--nong:#8C2A18;--tam:#EBDCB8;--nen:#EBDCB8;--vien:rgba(53,32,15,.3)}
+body[data-m=xua]:not([data-phu]) #tin{background:rgba(43,26,15,.86);clip-path:none;border-color:rgba(243,230,200,.2)}body[data-m=xua]:not([data-phu]) #tin::before,body[data-m=xua]:not([data-phu]) #tin::after{display:none}
+body[data-m=xua]:not([data-phu]) #tin{display:none}
+body[data-m=xua]:not([data-phu]) #molai{display:none}body[data-m=xua] .tv[data-dang=false] b{color:var(--chu)}
+#xua .ten2 span{position:absolute;left:0;top:0;text-align:center;color:#F3E6C8;font-size:13.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 1px rgba(20,8,0,.8)}
+body[data-m=xua]:not([data-phu]) .tv{pointer-events:none}body[data-m=xua][data-thu] #nhan,body[data-m=xua][data-thu] #xua .ngan{visibility:hidden}
+#xua .to em{position:absolute;left:16px;top:calc(100% + 22px);width:calc(100% - 200px);font-style:normal;font-size:14px;line-height:1.35;color:#5C3A1C;white-space:pre-line}#xua .to{overflow:visible}
+body[data-m=xua]:not([data-phu]) #baonho{background:#EBDCB8;color:#35200F}
+body[data-m=xua]:not([data-phu]) #tra #form{background:#F6EACB;border-color:rgba(53,32,15,.45);color:#35200F}
+body[data-m=xua]:not([data-phu]) #ct{background:#EBDCB8;color:#35200F;--chu:#35200F;--mo:#6A4A2C;--nong:#8C2A18;--vien:rgba(53,32,15,.35);--tam:#F6EACB}
+#xua .to p.dai{pointer-events:auto;touch-action:pan-y}#xua .to p{max-height:calc(100dvh - 470px)}
