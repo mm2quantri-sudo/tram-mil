@@ -15,7 +15,7 @@
     // xây dựng, bản vẽ
     TK: 'thiết kế', TC: 'thi công', TKTC: 'thiết kế thi công', BVTC: 'bản vẽ thi công', BVKT: 'bản vẽ kỹ thuật', CT: 'công trình', VT: 'vật tư', VLXD: 'vật liệu xây dựng', BTCT: 'bê tông cốt thép', BT: 'bê tông', PCCC: 'phòng cháy chữa cháy', MB: 'mặt bằng', MĐ: 'mặt đứng', MC: 'mặt cắt', PN: 'phòng ngủ', PK: 'phòng khách', WC: 'nhà vệ sinh', VSN: 'vệ sinh', TCVN: 'tiêu chuẩn Việt Nam', QCVN: 'quy chuẩn Việt Nam', BĐS: 'bất động sản', STT: 'số thứ tự', ĐVT: 'đơn vị tính',
     // chữ nước ngoài hay gặp
-    AI: 'ây ai', ERP: 'i a pi', PDF: 'pê đê ép', CAD: 'cát', DWG: 'đê vê kép gờ', KPI: 'ca pi ai', GPT: 'gi pi ti', OK: 'ô kê', OKE: 'ô kê', NAS: 'nát', QA: 'quy a', QC: 'quy xê', ME: 'em i', MEP: 'em i pi', MM2: 'mi li mét vuông', 'MM²': 'mi li mét vuông'
+    AI: 'ây ai', ERP: 'i a pi', PDF: 'pê đê ép', CAD: 'cát', DWG: 'đê vê kép gờ', KPI: 'ca pi ai', GPT: 'gi pi ti', OK: 'ô kê', OKE: 'ô kê', NAS: 'nát', QA: 'quy a', QC: 'quy xê', ME: 'em i', MEP: 'em i pi', MM2: 'mờ mờ hai', 'MM²': 'mờ mờ hai'
   };
   const THUONG = {
     ko: 'không', k: 'không', kg: 'không', hok: 'không', khg: 'không', đc: 'được', dc: 'được', trc: 'trước', r: 'rồi', vs: 'với', j: 'gì', ntn: 'như thế nào', cx: 'cũng', lm: 'làm', bn: 'bao nhiêu', bt: 'bình thường', mn: 'mọi người', mng: 'mọi người', ng: 'người', ae: 'anh em', ace: 'anh chị em', a: 'anh', e: 'em', h: 'giờ', oke: 'ô kê', ok: 'ô kê', okie: 'ô kê',
