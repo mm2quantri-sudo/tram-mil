@@ -7,7 +7,7 @@
   // hết một câu: cần nghỉ thêm bao nhiêu giây nữa
   const het = (T, cau) => { const w = NGHI[(cau || '.').trim().slice(-1)] || .2, c = Math.min(T.lang, TRAN); T.lang = TRAN; T.giu = []; T.k++; return Math.max(0, w - c); };
   // chờ trước khi cất tiếng để giữa chừng không phải dừng. cau: các câu, d1: độ dài tiếng câu đầu, cham: giây tạo cho mỗi giây đọc
-  const cho = (cau, d1, cham) => { const g = d1 / Math.max(1, cau[0].length); let tao = 0, doc = d1, w = 0; for (let i = 1; i < cau.length; i++) { const d = cau[i].length * g; tao += cham * d; w = Math.max(w, tao - doc); doc += d + .1; } return Math.min(3, w); };
+  const cho = (cau, d1, cham) => { const g = d1 / Math.max(1, cau[0].length); let tao = 0, doc = d1, w = 0; for (let i = 1; i < cau.length; i++) { const d = cau[i].length * g; tao += cham * d * 1.2; w = Math.max(w, tao - doc); doc += d + .1; } return Math.min(3.5, w); };
   // câu dài thì ngắt ở dấu phẩy để tạo tiếng kịp
   const chia = (c, tran) => c.length <= tran ? [c] : c.split(/(?<=[,;])\s+/).reduce((a, p) => { if (a.length && (a[a.length - 1].length < 30 || p.length < 18 || a[a.length - 1].length + p.length < tran * .85)) a[a.length - 1] += ' ' + p; else a.push(p); return a; }, []);
   window.MilNghi = { moi, gon, het, cho, chia };
