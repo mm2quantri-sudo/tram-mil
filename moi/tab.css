@@ -108,7 +108,7 @@ body:has(#goibang:not([hidden])) #tra:not(.to):not(:has(#form)){visibility:hidde
 #nhacmini b{text-align:left}
 #nhacz .cuatoi{display:grid;gap:8px;padding-top:12px;border-top:1px solid var(--vien)}#nhacz .cuatoi>span{font-weight:500}#nhacz .cua,#nhacz .them{display:flex;flex-wrap:wrap;gap:8px}#nhacz .cua button{height:44px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-color:var(--nong)}#nhacz .them button{height:44px;color:var(--mo)}#nhacz .cuatoi p{color:var(--mo);font-size:.92em}#nhacz .cuatoi p:empty{display:none}#nhacmini .khung[hidden]{display:none}
 #dock>div{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:759px){#dock>div{grid-template-columns:1fr 1fr}}
-body>#goibang{position:fixed!important;left:12px!important;right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;max-width:560px;margin:0 auto;z-index:12!important;border-color:#3A4755!important;background:var(--n1)!important;box-shadow:0 8px 30px rgba(0,0,0,.5)}body:has(>#goibang:not([hidden])) #man .khung{padding-bottom:280px}
+body>#goibang{position:fixed!important;left:12px!important;right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;max-width:560px;margin:0 auto;z-index:12!important;border-color:#3A4755!important;background:var(--n1)!important;box-shadow:0 8px 30px rgba(0,0,0,.5)}body:has(>#goibang:not([hidden])) #man .khung{padding-bottom:120px}
 body:has(#goibang:not([hidden])) #molai{visibility:hidden}
 body>#goibang button:not(#gatdau button:first-of-type){background:transparent!important}body>#goibang .kenh{height:auto;min-height:44px}
 
@@ -119,3 +119,19 @@ body>#goibang button:not(#gatdau button:first-of-type){background:transparent!im
 body:has(#dock:not([hidden]))>#goibang{display:none!important}
 #to2:not([hidden]){z-index:14}
 @media(min-width:760px){#dock>div{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+/* bảng nói chuyện gọn: bình thường là 1 viên nhỏ ở góc trái, có chữ thì rộng ra, cài đặt nằm sau nút ba chấm */
+:is(#form,body)>#goibang{grid-template-columns:auto auto auto auto;justify-content:start;gap:0 10px;width:fit-content;max-width:100%;padding:0 4px 0 14px;right:auto;min-height:46px;box-sizing:border-box;background:color-mix(in srgb,var(--nen) 80%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+body>#goibang{right:auto!important;margin:0!important;max-width:min(560px,calc(100vw - 24px))!important;background:color-mix(in srgb,var(--n1) 88%,transparent)!important}
+#goibang b{font-size:.94em;white-space:nowrap;padding-right:4px}#goibang i{width:10px;height:10px}
+:is(#form,body)>#goibang :is(.them,.tat){height:44px;min-width:44px;padding:0;border:0;color:var(--mo)}#goibang .them::before{content:'\22EF';font-size:22px;line-height:1}
+#goibang:not([data-chu]):not([data-t=loi]) .tat{font-size:0}#goibang:not([data-chu]):not([data-t=loi]) .tat::before{content:'\2715';font-size:15px}
+:is(#form,body)>#goibang:is([data-chu],[data-t=loi]) .tat{padding:0 12px;color:inherit}#goibang:is([data-chu],[data-t=loi]) .them{display:none}
+#form>#goibang[data-t=cho]:not([data-cai]) .tat{display:none}
+:is(#form,body)>#goibang:is([data-cai],[data-chu],[data-t=loi],:has(#gatdau:not([hidden])),:has(>p:not(:empty)):not([data-nguoi]),:has(.vuaghi:not(:empty))){width:100%;grid-template-columns:auto minmax(0,1fr) auto auto;justify-content:stretch}
+body>#goibang:is([data-cai],[data-chu],[data-t=loi],:has(#gatdau:not([hidden])),:has(>p:not(:empty)):not([data-nguoi]),:has(.vuaghi:not(:empty))){width:calc(100vw - 24px)!important}
+#goibang>p{margin:0 10px 10px 0!important}#goibang:not([data-chu]):not([data-t=loi])>p:not(.vuaghi):not(:empty){display:flex;flex-direction:column-reverse;max-height:3em}#goibang[data-nguoi]:not([data-chu]):not([data-t=loi])>p:not(.vuaghi){display:none!important}
+#goibang .vuaghi{max-height:3em}
+:is(#form,body)>#goibang .kenh{display:none;justify-self:stretch;height:46px;margin-right:10px;text-decoration:none;font-size:.94em;color:var(--chu);border-top:1px solid var(--vien);border-radius:0}#goibang .kenh em{font-style:normal;color:var(--mo)}#goibang .kenh[aria-checked=true] em{color:var(--nong)}
+#goibang[data-cai] .kenh:not([hidden]){display:flex!important;align-items:center;justify-content:space-between;gap:12px}
+:is(#form,body)>#goibang #gatdau{margin:0 10px 10px 0}
