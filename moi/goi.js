@@ -49,19 +49,19 @@ window.MilGoi = { tt: '', muc: 0 };
       p.to = Math.min(1, Math.sqrt(s / e.data.length) / 5000); if (p.to > .12) p.lucNoi = performance.now(); if (p.san && p.ws.readyState === 1) p.ws.send(JSON.stringify({ realtimeInput: { audio: { data: b64(e.data.buffer), mimeType: 'audio/pcm;rate=16000' } } })); };
   }
   // Đang im mà máy này có nhạc: không đưa nhạc cho Google (lời hát làm nó không biết anh nói xong lúc nào). Nghe riêng 3 dải trầm, giữa, cao; dải nào vọt hẳn lên so với mức nhạc
-  // mấy giây vừa rồi thì mở cửa: gửi kèm 0,6 giây ngay trước đó và nghe tiếp tới khi lặng 0,8 giây. Lúc đó nhạc nhỏ hẳn xuống chứ không tắt:
-  // tiếng nghe được cũng nhỏ theo thì là nhạc tự to lên (điệp khúc), trả lại ngay và nâng mức nền; tiếng vẫn to thì là người nói. Google nghe ra tên Mil thì nhạc mới nghỉ hẳn. Trả true là khung này phải bỏ.
+  // mấy giây vừa rồi thì mở cửa: gửi kèm 0,6 giây ngay trước đó và nghe tiếp tới khi lặng 0,8 giây. TUYỆT ĐỐI không đụng tới âm lượng nhạc lúc đang im (anh Kiên chê nhạc lên xuống, 28/12):
+  // chỉ khi Google nghe ra tên Mil thì nhạc mới nghỉ. Tiếng to kéo dài gần như liền mạch thì coi là nhạc đang lên, lấy luôn làm mức nền mới. Trả true là khung này phải bỏ.
   const dai3 = (g, d) => { const z = g.z = g.z || [0, 0, 0, 0, 0], E = [0, 0, 0]; for (let i = 0; i < d.length; i++) { const x = d[i]; z[0] += .104 * (x - z[0]); z[1] += .104 * (z[0] - z[1]); z[2] += .325 * (x - z[2]); z[3] += .325 * (z[2] - z[3]); z[4] += .74 * (x - z[4]); const a = z[1], b = z[3] - z[1], c = z[4] - z[3]; E[0] += a * a; E[1] += b * b; E[2] += c * c; } return E.map((e) => Math.sqrt(e / d.length)); };
   const nenN = (L, k) => { const a = L.map((x) => x[k]).sort((x, y) => x - y); return a[Math.floor(a.length * .85)]; };
   function gac(p, d) {
     const n = performance.now(), g = p.g = p.g || { L: [], T: [], c: 0, mo: 0 }; if (!goiTen || !p.ngu || !p.nhacChay || !g.mo && !MilNhac.tinh().choi) { g.mo = 0; g.L = []; g.T = []; g.c = 0; return false; }
     const e = dai3(g, d), gui = (x) => { if (p.san && p.ws && p.ws.readyState === 1) p.ws.send(JSON.stringify({ realtimeInput: { audio: { data: b64(x.buffer), mimeType: 'audio/pcm;rate=16000' } } })); };
     if (!g.mo) { g.T.push(d.slice()); if (g.T.length > 30) g.T.shift(); }
-    if (MilNhac.dangKeo() && !g.mo || window.MilApp && MilApp.dangDoc()) { if (g.mo) MilNhac.nhe(false); g.mo = 0; return true; } // tiếng đang kéo, chưa lấy làm mức nền
+    if (MilNhac.dangKeo() && !g.mo || window.MilApp && MilApp.dangDoc()) { g.mo = 0; g.c = 0; return true; } // tiếng đang kéo, chưa lấy làm mức nền
     const vot = g.q && e.some((x, k) => x > Math.max(g.q[k] * 1.5, g.san[k])); g.c = vot ? Math.min(6, g.c + 1) : Math.max(0, g.c - .5);
-    if (g.mo) { if (vot) { g.den = n + 800; if (n - g.mo > 200) g.sau++; } g.nguoi = g.sau >= 2; if (n < g.den && n - g.mo < 7000) return false;
-      soGhi(g.nguoi ? `có tiếng ${((n - g.mo) / 1000).toFixed(1)} giây, không phải gọi Mil` : 'nhạc to lên, bỏ qua'); if (!g.nguoi) for (let i = 0; i < 12; i++) g.L.push(g.dau[i % g.dau.length]); g.L = g.L.slice(-120); g.mo = 0; g.c = 0; g.T = []; MilNhac.nhe(false); return true; }
-    g.moi = [...(g.moi || []), e].slice(-4); if (g.L.length >= 25) { g.q = [0, 1, 2].map((k) => nenN(g.L, k)); g.san = [260, 220, 160]; if (g.c >= 3) { g.mo = n; g.den = n + 900; g.sau = 0; g.nguoi = false; g.dau = g.moi; MilNhac.nhe(true); const to = Math.max(...e), k = Math.max(1, Math.min(6, 2500 / to)); for (const x of g.T.slice(-16, -1)) { for (let i = 0; i < x.length; i++) x[i] = Math.max(-32767, Math.min(32767, x[i] * k)); gui(x); } if (loaM) p.k = Math.max(p.k, k); g.T = []; return false; } }
+    if (g.mo) { g.sau++; if (vot) { g.den = n + 800; g.dem++; } g.dau.push(e); const l = n - g.mo, lien = g.dem / g.sau > .8; if (n < g.den && l < 7000 && !(l > 2600 && lien)) return false;
+      const nhac = lien && l > 1500; soGhi(nhac ? 'nhạc to lên, bỏ qua' : `có tiếng ${(l / 1000).toFixed(1)} giây, không phải gọi Mil`); if (nhac) g.L = [...g.L, ...g.dau.slice(-60)].slice(-120); g.mo = 0; g.c = 0; g.T = []; return true; }
+    g.moi = [...(g.moi || []), e].slice(-4); if (g.L.length >= 25) { g.q = [0, 1, 2].map((k) => nenN(g.L, k)); g.san = [260, 220, 160]; if (g.c >= 3) { g.mo = n; g.den = n + 900; g.sau = 0; g.dem = 0; g.dau = g.moi.slice(); const to = Math.max(...e), k = Math.max(1, Math.min(6, 2500 / to)); for (const x of g.T.slice(-16, -1)) { for (let i = 0; i < x.length; i++) x[i] = Math.max(-32767, Math.min(32767, x[i] * k)); gui(x); } if (loaM) p.k = Math.max(p.k, k); g.T = []; return false; } }
     g.L.push(e); if (g.L.length > 120) g.L.shift(); return true;
   }
   // sổ ghi ngắn: lúc nào nghe ra, lúc nào bỏ qua, lúc nào đứt nối. Chừng 5 phút gửi máy văn phòng 1 lần để có chuyện thì tra lại được. Không ghi lời nói
