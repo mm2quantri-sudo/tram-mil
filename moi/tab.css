@@ -111,3 +111,5 @@ body:has(#goibang:not([hidden])) #tra:not(.to):not(:has(#form)){visibility:hidde
 body>#goibang{position:fixed!important;left:12px!important;right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;max-width:560px;margin:0 auto;z-index:12!important;border-color:#3A4755!important;background:var(--n1)!important;box-shadow:0 8px 30px rgba(0,0,0,.5)}body:has(>#goibang:not([hidden])) #man .khung{padding-bottom:280px}
 body:has(#goibang:not([hidden])) #molai{visibility:hidden}
 body>#goibang button:not(#gatdau button:first-of-type){background:transparent!important}body>#goibang .kenh{height:auto;min-height:44px}
+
+#goibang .vuaghi{color:var(--chu);border-left:3px solid var(--nong);padding-left:10px}
