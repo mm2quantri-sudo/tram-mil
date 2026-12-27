@@ -11,6 +11,8 @@ window.MilGoi = { tt: '', muc: 0 };
   // đổi lại không lọc được vọng nên mic nghỉ lúc Mil nói, muốn chen ngang thì chạm vào bảng.
   const dtdd = matchMedia('(pointer:coarse)').matches; let loaM = dtdd; try { const x = localStorage.getItem('mil-kenh'); if (x) loaM = x === 'loa'; } catch (e) { }
   const veKenh = () => { kenh.textContent = loaM ? 'Đang ra loa như nghe nhạc. Đổi sang kiểu gọi điện' : 'Đang kiểu gọi điện. Đổi sang ra loa như nghe nhạc'; bang.dataset.loa = loaM ? 1 : 0; }; veKenh(); $('#form').append(bang);
+  // đang ở trang riêng thì ô nhắn bị ẩn, bảng gọi phải đứng riêng ở đáy màn hình
+  const datCho = () => { const o = document.body.dataset.phu ? document.body : $('#form'); if (bang.parentNode !== o) o.append(bang); }; new MutationObserver(datCho).observe(document.body, { attributes: true, attributeFilter: ['data-phu'] });
   const CHU = { xin: 'Đang chờ máy văn phòng, lần đầu khoảng 20 giây', noi_: 'Đang nối', nghe: 'Đang nghe anh', nghi: 'Đang nghĩ', noi: 'Mil đang nói' }, CHAM = 'Mil đang nói, chạm để ngắt';
   const dat = (t) => { if (M.tt === t) return; M.tt = t; bang.dataset.t = t; dong.textContent = t === 'noi' && loaM ? CHAM : CHU[t] || ''; nut.setAttribute('aria-pressed', !!t); nut.setAttribute('aria-label', t ? 'Kết thúc nói chuyện' : 'Nói chuyện với Mil'); if (t) bang.hidden = false; };
   let P = null; // 1 cuộc gọi: { mic, thu, loa, ws, ... }
