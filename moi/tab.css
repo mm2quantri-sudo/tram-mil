@@ -114,3 +114,8 @@ body>#goibang button:not(#gatdau button:first-of-type){background:transparent!im
 
 #goibang .vuaghi{color:var(--chu);border-left:3px solid var(--nong);padding-left:10px}
 #goibang[data-chu] p:not(.vuaghi):not(#gatdau p){max-height:16em;overflow:auto;white-space:pre-line}#goibang[data-chu] .kenh{display:none!important}
+
+/* đang chọn nhóm quyền thì bảng nói chuyện nhường chỗ */
+body:has(#dock:not([hidden]))>#goibang{display:none!important}
+#to2:not([hidden]){z-index:14}
+@media(min-width:760px){#dock>div{grid-template-columns:repeat(6,minmax(0,1fr))}}
