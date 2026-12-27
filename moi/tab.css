@@ -91,3 +91,10 @@ body.tutang :is(#mc,#lg){opacity:0!important;transition:none!important}
 @media(max-width:759px){body[data-m=so] #hoimil{left:auto;top:auto;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));background:var(--do)}body[data-m=so] #hoimil svg{position:static;width:24px;height:24px;padding:0;background:none}}
 #cachcai{position:fixed;z-index:60;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88vw,360px);box-sizing:border-box;padding:20px;background:#07161fF2;border:1px solid #2b6f83;border-radius:14px;color:#eaf6fa;font:400 16px/1.5 'Be Vietnam Pro',system-ui,sans-serif;box-shadow:0 12px 40px #000a}#cachcai h2{margin:0 0 10px;font-size:18px;font-weight:600}#cachcai ol{margin:0;padding-left:22px}#cachcai li{margin:6px 0}#cachcai p{margin:12px 0 16px;font-size:14px;color:#a9c6d0}#cachcai button{width:100%;min-height:46px;border:1px solid #4fb3cc;border-radius:10px;background:#0e3a48;color:#fff;font:600 16px 'Be Vietnam Pro',system-ui,sans-serif}
 .tinmau{height:auto;min-height:220px;padding:12px 14px;line-height:1.5;color:inherit;font-family:inherit;resize:vertical}
+
+#goi[aria-pressed=true]{color:var(--nong)}
+#form #goibang{position:absolute;left:0;right:0;bottom:calc(100% + 8px);z-index:6;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 12px;padding:10px 10px 10px 16px;background:var(--nen);color:var(--chu);border:1px solid var(--vien);border-radius:var(--bo)}#form #goibang[hidden]{display:none}
+#goibang i{width:12px;height:12px;border-radius:50%;background:var(--mo);transform:scale(calc(.8 + var(--m,0)*1.1));transition:transform .06s linear}#goibang[data-t=nghe] i,#goibang[data-t=noi] i{background:var(--nong)}
+#goibang b{font-weight:500}#form #goibang button{width:auto;height:44px;padding:0 16px;border:1px solid var(--vien);border-radius:var(--bo);color:inherit}
+#goibang p{grid-column:1/-1;max-height:4.6em;overflow:hidden;line-height:1.5;color:var(--mo);margin:0}#goibang p:empty{display:none}#goibang p[data-ai=mil]{color:var(--chu)}
+body:has(#goibang:not([hidden])) #tra:not(.to):not(:has(#form)){visibility:hidden}
