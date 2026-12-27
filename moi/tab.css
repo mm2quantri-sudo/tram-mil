@@ -113,3 +113,4 @@ body:has(#goibang:not([hidden])) #molai{visibility:hidden}
 body>#goibang button:not(#gatdau button:first-of-type){background:transparent!important}body>#goibang .kenh{height:auto;min-height:44px}
 
 #goibang .vuaghi{color:var(--chu);border-left:3px solid var(--nong);padding-left:10px}
+#goibang[data-chu] p:not(.vuaghi):not(#gatdau p){max-height:16em;overflow:auto;white-space:pre-line}#goibang[data-chu] .kenh{display:none!important}
