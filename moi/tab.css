@@ -98,3 +98,4 @@ body.tutang :is(#mc,#lg){opacity:0!important;transition:none!important}
 #goibang b{font-weight:500}#form #goibang button{width:auto;height:44px;padding:0 16px;border:1px solid var(--vien);border-radius:var(--bo);color:inherit}
 #goibang p{grid-column:1/-1;max-height:4.6em;overflow:hidden;line-height:1.5;color:var(--mo);margin:0}#goibang p:empty{display:none}#goibang p[data-ai=mil]{color:var(--chu)}
 body:has(#goibang:not([hidden])) #tra:not(.to):not(:has(#form)){visibility:hidden}
+#form #goibang .kenh{grid-column:1/-1;justify-self:start;height:44px;padding:0;border:0;color:var(--mo);font-size:.9em;text-decoration:underline;text-underline-offset:3px;text-align:left}#goibang[data-t=loi] .kenh{display:none!important}
