@@ -12,7 +12,7 @@ window.MilGoi = { tt: '', muc: 0 };
   const dtdd = matchMedia('(pointer:coarse)').matches; let loaM = dtdd; try { const x = localStorage.getItem('mil-kenh'); if (x) loaM = x === 'loa'; } catch (e) { }
   const veKenh = () => { kenh.textContent = loaM ? 'Đang ra loa như nghe nhạc. Đổi sang kiểu gọi điện' : 'Đang kiểu gọi điện. Đổi sang ra loa như nghe nhạc'; bang.dataset.loa = loaM ? 1 : 0; }; veKenh(); $('#form').append(bang);
   // đang ở trang riêng thì ô nhắn bị ẩn, bảng gọi phải đứng riêng ở đáy màn hình
-  const datCho = () => { const o = document.body.dataset.phu ? document.body : $('#form'); if (bang.parentNode !== o) o.append(bang); }; new MutationObserver(datCho).observe(document.body, { attributes: true, attributeFilter: ['data-phu'] });
+  const datCho = () => { const cg = document.body.dataset.cung, o = document.body.dataset.phu || cg && !/dong$/.test(cg) ? document.body : $('#form'); if (bang.parentNode !== o) o.append(bang); }; new MutationObserver(datCho).observe(document.body, { attributes: true, attributeFilter: ['data-phu', 'data-cung'] });
   const CHU = { xin: 'Đang chờ máy văn phòng, lần đầu khoảng 20 giây', noi_: 'Đang nối', nghe: 'Đang nghe anh', nghi: 'Đang nghĩ', noi: 'Mil đang nói' }, CHAM = 'Mil đang nói, chạm để ngắt';
   const dat = (t) => { if (M.tt === t) return; M.tt = t; bang.dataset.t = t; dong.textContent = t === 'noi' && loaM ? CHAM : CHU[t] || ''; nut.setAttribute('aria-pressed', !!t); nut.setAttribute('aria-label', t ? 'Kết thúc nói chuyện' : 'Nói chuyện với Mil'); if (t) bang.hidden = false; };
   let P = null; // 1 cuộc gọi: { mic, thu, loa, ws, ... }
@@ -57,6 +57,7 @@ window.MilGoi = { tt: '', muc: 0 };
     systemInstruction: { parts: [{ text: `Bạn là Mil, trợ lý của anh Kiên, giám đốc Milimet Vuông, công ty kiến trúc và nội thất ở Đà Nẵng. Luôn nói tiếng Việt, tự xưng là Mil, gọi anh. Nói như người đang ngồi cùng phòng: ngắn, 1 đến 3 câu, tự nhiên, ấm, có duyên, không đọc danh sách, không khen lấy lệ, không kết câu nào cũng hỏi lại. Anh nói sai thì nói thẳng, nhẹ nhàng. Không chắc thì nói không chắc.
 Lúc này là ${new Date().toLocaleString('vi-VN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })}.
 Bạn trò chuyện, bàn ý tưởng, làm việc công ty qua các hàm, đổi giao diện Trạm, bật và chỉnh nhạc, và kết thúc cuộc gọi. Chưa điều khiển được thiết bị nào khác trong phòng, anh hỏi thì nói thật.
+Anh nói muốn giải trí, thư giãn, nghe nhạc, xem phim, xem video thì đổi sang giao diện Giải trí bằng doi_giao_dien (bật nhạc thì Trạm tự đổi, khỏi gọi). Anh quay lại bàn việc thì không tự đổi, anh bảo mới đổi.
 ${MilViec.DAN}
  Tuyệt đối không bịa số liệu và không nói đã làm việc gì khi chưa làm.` }] } } });
 

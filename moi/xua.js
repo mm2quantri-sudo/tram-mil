@@ -1,6 +1,6 @@
 // Giao diện Xưa: nối mặt bàn gỗ (mil-xua.js) với việc thật của Trạm: thư chờ duyệt, ngăn kéo, tiếng gỗ và giấy.
 {
-  const B = document.body, CO = ['xua', 'xom', 'ben'], M = () => CO.includes(B.dataset.m) && window.MilKieu && MilKieu[B.dataset.m], dung = () => !B.dataset.phu && M(), lop = document.createElement('div'); lop.id = 'xua'; lop.hidden = true; document.querySelector('#sanh').append(lop);
+  const B = document.body, CO = ['xua', 'xom', 'ben', 'giaitri'], M = () => CO.includes(B.dataset.m) && window.MilKieu && MilKieu[B.dataset.m], dung = () => !B.dataset.phu && M(), lop = document.createElement('div'); lop.id = 'xua'; lop.hidden = true; document.querySelector('#sanh').append(lop);
   const h = (t, c, s) => { const e = document.createElement(t); if (c) e.className = c; if (s != null) e.textContent = s; return e; }, to = h('div', 'to'), nhan = h('div', 'ngan'), tenT = h('div', 'ten2'); to.hidden = true; lop.append(nhan, tenT, to);
   const TEN = { hom: 'Hôm nay', cho: 'Chờ anh', viec: 'Công việc', nguoi: 'Mọi người' }, nut = {}; let mo = null, khoa = '', hoan = 0;
   const ds = () => MilTab.cho().slice(0, 6), quyet = (c) => (c.loai || 'quyet') === 'quyet' && !c.v && !c.anToan, tim = (id) => MilTab.cho().find((c) => String(c.id) === String(id));
