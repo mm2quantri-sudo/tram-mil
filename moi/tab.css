@@ -135,3 +135,4 @@ body>#goibang:is([data-cai],[data-chu],[data-t=loi],:has(#gatdau:not([hidden])),
 :is(#form,body)>#goibang .kenh{display:none;justify-self:stretch;height:46px;margin-right:10px;text-decoration:none;font-size:.94em;color:var(--chu);border-top:1px solid var(--vien);border-radius:0}#goibang .kenh em{font-style:normal;color:var(--mo)}#goibang .kenh[aria-checked=true] em{color:var(--nong)}
 #goibang[data-cai] .kenh:not([hidden]){display:flex!important;align-items:center;justify-content:space-between;gap:12px}
 :is(#form,body)>#goibang #gatdau{margin:0 10px 10px 0}
+#goibang[data-t=cho][data-nghe] i{background:var(--nong);transform:scale(1.5)}
