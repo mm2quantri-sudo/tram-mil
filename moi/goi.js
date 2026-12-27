@@ -37,7 +37,8 @@ window.MilGoi = { tt: '', muc: 0 };
     p.loa = new (window.AudioContext || window.webkitAudioContext)(); p.loa.resume(); p.ra = p.loa.createGain(); p.do = p.loa.createAnalyser(); p.do.fftSize = 512; p.ra.connect(p.do); p.do.connect(p.loa.destination); p.src = new Set(); p.het = 0;
     const u = URL.createObjectURL(new Blob([THU], { type: 'text/javascript' })); await p.loa.audioWorklet.addModule(u); URL.revokeObjectURL(u);
     p.thu = new AudioWorkletNode(p.loa, 'mil-thu', { numberOfOutputs: 1 }); const im = p.loa.createGain(); im.gain.value = 0; p.thu.connect(im); im.connect(p.loa.destination); await moMic(p);
-    p.k = 1; p.thu.port.onmessage = (e) => { let s = 0; for (const x of e.data) s += x * x;
+    p.k = 1; p.thu.port.onmessage = (e) => { let s = 0; for (const x of e.data) s += x * x; if (document.hidden && performance.now() - lucTich > 200) tich();
+      if (window.MilApp && MilApp.dangDoc()) p.lucDoc = performance.now(); if (performance.now() - (p.lucDoc || -9e3) < 600) { e.data.fill(0); s = 0; } // loa Trạm đang đọc tin, đừng để tự gọi mình
       if (p.src.size) p.lucPhat = performance.now(); if (loaM && performance.now() - (p.lucPhat || -9e3) < 450 + (p.loa.outputLatency || .15) * 1000) { e.data.fill(0); s = 0; }
       else if (loaM) { const m = Math.sqrt(s / e.data.length); if (m > 250) p.k += (Math.max(1, Math.min(6, 3500 / m)) - p.k) * .06; for (let i = 0; i < e.data.length; i++) e.data[i] = Math.max(-32767, Math.min(32767, e.data[i] * p.k)); s *= p.k * p.k; }
       p.to = Math.min(1, Math.sqrt(s / e.data.length) / 5000); if (p.to > .12) p.lucNoi = performance.now(); if (p.san && p.ws.readyState === 1) p.ws.send(JSON.stringify({ realtimeInput: { audio: { data: b64(e.data.buffer), mimeType: 'audio/pcm;rate=16000' } } })); };
@@ -60,7 +61,8 @@ Bạn trò chuyện, bàn ý tưởng, làm việc công ty qua các hàm, đổ
 Anh nói muốn giải trí, thư giãn, nghe nhạc, xem phim, xem video thì đổi sang giao diện Giải trí bằng doi_giao_dien (bật nhạc thì Trạm tự đổi, khỏi gọi). Anh quay lại bàn việc thì không tự đổi, anh bảo mới đổi.
 ${MilViec.DAN}
 ${goiTen ? `Mic mở liên tục trong phòng, có HAI TRẠNG THÁI.
-THỨC (lúc bắt đầu cuộc gọi, và sau mỗi lần gọi hàm thuc): anh đang nói chuyện với bạn, mọi câu anh nói đều là nói với bạn, không cần gọi tên; trả lời và làm việc bình thường. Khi anh bảo thôi, tạm dừng, nghỉ đi, thế thôi: gọi hàm nghi, đáp đúng 1 chữ "Dạ" rồi sang CHỜ.
+Ngay lúc này bạn đang ở trạng thái ${p.ngu ? 'CHỜ' : 'THỨC'}.
+THỨC (sau mỗi lần gọi hàm thuc): anh đang nói chuyện với bạn, mọi câu anh nói đều là nói với bạn, không cần gọi tên; trả lời và làm việc bình thường. Khi anh bảo thôi, tạm dừng, nghỉ đi, thế thôi: gọi hàm nghi, đáp đúng 1 chữ "Dạ" rồi sang CHỜ.
 CHỜ (sau khi gọi nghi): anh có thể đang nói chuyện với người khác, hoặc có nhạc, tivi. Chỉ khi nghe gọi tên Mil (Mil ơi, Mil à, này Mil; máy có thể nghe thành Miu, Mười) thì gọi ngay hàm thuc rồi trả lời hoặc làm việc anh nói; anh chỉ gọi tên thì đáp "Dạ anh". Mọi âm thanh khác, kể cả câu hỏi hay mệnh lệnh không gọi tên Mil, lời bài hát: im lặng hoàn toàn, không nói, không gọi hàm.
 ` : ''} Tuyệt đối không bịa số liệu và không nói đã làm việc gì khi chưa làm.` }] } } });
 
@@ -74,7 +76,7 @@ CHỜ (sau khi gọi nghi): anh có thể đang nói chuyện với người kh�
       if (j.goAway) { p.ws = null; w.close(); noi(p, v); return; }
       const s = j.serverContent; if (s) {
         if (s.interrupted) { cat(p); p.chu = ''; p.bo = false; }
-        if (s.inputTranscription && s.inputTranscription.text) { if (p.ai !== 'anh') { p.ai = 'anh'; p.chu = ''; p.loiAnh = ''; p.luotAnh = (p.luotAnh || 0) + 1; } p.loiAnh += s.inputTranscription.text; p.chu += s.inputTranscription.text; p.lucChu = p.cho = p.luc = performance.now(); if (!p.ngu) { loi.textContent = p.chu.trim().slice(-220); loi.dataset.ai = 'anh'; } }
+        if (s.inputTranscription && s.inputTranscription.text) { if (p.ai !== 'anh') { p.ai = 'anh'; p.chu = ''; p.loiAnh = ''; p.luotAnh = (p.luotAnh || 0) + 1; } p.loiAnh += s.inputTranscription.text; if (p.ngu && /(^|[\s,.])(mil|miu|mill|mêu)[\s,]*(ơi|à)/i.test(p.loiAnh.slice(-24))) p.ngu = false; p.chu += s.inputTranscription.text; p.lucChu = p.cho = p.luc = performance.now(); if (!p.ngu) { loi.textContent = p.chu.trim().slice(-220); loi.dataset.ai = 'anh'; } }
         if (s.modelTurn) for (const x of s.modelTurn.parts || []) if (x.inlineData && !p.bo && !p.ngu) { p.cho = 0; p.luc = performance.now(); phat(p, x.inlineData.data, +(/rate=(\d+)/.exec(x.inlineData.mimeType) || [])[1] || 24000); }
         if (s.outputTranscription && s.outputTranscription.text && !p.ngu) { if (p.ai !== 'mil') { p.ai = 'mil'; p.chu = ''; } p.chu += s.outputTranscription.text; loi.textContent = p.chu.trim().slice(-220); loi.dataset.ai = 'mil'; }
         if (s.modelTurn) p.xongLuot = false; if (s.turnComplete || s.generationComplete) p.xongLuot = true; if (s.turnComplete && p.nguSau) { p.nguSau = false; p.ngu = true; loi.textContent = ''; } if (s.turnComplete) { p.cho = 0; p.bo = false; if (p.ai === 'mil') p.ai = ''; }
@@ -83,8 +85,8 @@ CHỜ (sau khi gọi nghi): anh có thể đang nói chuyện với người kh�
     };
     w.onclose = async (e) => {
       if (p.ws !== w || p.tat) return; p.san = false; const ma = e.code + ' ' + String(e.reason).slice(0, 120); console.warn('goi', ma);
-      if (/quota|exhaust|limit/i.test(e.reason)) return ket('Hết lượt nói chuyện miễn phí của Google hôm nay.'); if ((p.lai = (p.lai || 0) + 1) > 2) return ket('Đứt đường nối với Google (' + ma + '). Bấm gọi lại.');
-      if (!mo) { p.tay = ''; try { localStorage.removeItem(KHO); } catch (x) { } } try { noi(p, await xinVe(p)); } catch (x) { ket(x.message); }
+      if (/quota|exhaust|limit/i.test(e.reason)) return ket('Hết lượt nói chuyện miễn phí của Google hôm nay.'); if ((p.lai = (p.lai || 0) + 1) > (goiTen ? 12 : 2)) return ket('Đứt đường nối với Google (' + ma + '). Bấm gọi lại.');
+      if (goiTen && p.lai > 1) await new Promise((z) => setTimeout(z, Math.min(30000, 2000 * p.lai))); if (p.tat || p.ws !== w) return; if (!mo && navigator.onLine) { p.tay = ''; try { localStorage.removeItem(KHO); } catch (x) { } } try { noi(p, await xinVe(p)); } catch (x) { ket(x.message); }
     };
   }
   async function goi() {
@@ -97,13 +99,15 @@ CHỜ (sau khi gọi nghi): anh có thể đang nói chuyện với người kh�
     const p = P; P = null; if (p) { p.tat = true; try { if (p.ws) p.ws.close(); } catch (e) { } if (p.mic) p.mic.getTracks().forEach((t) => t.stop()); if (p.loa) p.loa.close(); if (p.sang) p.sang.release().catch(() => { }); }
     MilViec.het(); dat(''); M.muc = 0; if (ly) { bang.hidden = false; bang.dataset.t = 'loi'; dong.textContent = 'Đã dừng'; loi.textContent = ly; loi.dataset.ai = ''; tat.textContent = 'Đóng'; } else bang.hidden = true; if (window.MilApp) MilApp.raGoi();
   }
-  const du = new Float32Array(512); setInterval(() => {
+  let lucTich = 0; const du = new Float32Array(512), tich = () => { lucTich = performance.now();
     const p = P; if (!p || !p.san) { M.muc *= .8; return; } const n = performance.now(); let to = 0; p.do.getFloatTimeDomainData(du); for (const x of du) to += x * x; to = Math.min(1, Math.sqrt(to / du.length) * 5);
     const noiN = p.src.size > 0; dat(noiN ? 'noi' : p.ngu ? 'cho' : p.cho && n - p.lucNoi > 600 && n - p.cho < 15000 ? 'nghi' : 'nghe'); M.muc += ((noiN ? to : M.tt === 'nghe' ? p.to || 0 : .3) - M.muc) * .4; muc.style.setProperty('--m', M.muc.toFixed(2));
     if (p.dangCho) p.luc = n; if (p.hangBao.length && M.tt === 'nghe' && (!p.cho || n - p.cho > 15000) && n - (p.lucChu || 0) > 1500 && (n - p.lucNoi > 1000 || n - p.hangBao.luc > 6000) && p.ws && p.ws.readyState === 1) { p.luc = p.cho = n; p.ws.send(JSON.stringify({ realtimeInput: { text: p.hangBao.shift() } })); }
     if (p.dongSau && !noiN && n - p.dongSau > 2500) { ket(); return; } if (!noiN && !goiTen && n - Math.max(p.luc, 0) > 180000) ket('3 phút không ai nói nên Mil tự tắt mic.');
-  }, 50);
-  let an = 0; document.addEventListener('visibilitychange', () => { clearTimeout(an); if (document.hidden && P) an = setTimeout(() => { if (P) ket('Trạm ra nền nên Mil tự tắt mic.'); }, 20000); });
+    if (!p.ngu) p.lucGoi = Math.max(p.luc, 0); if (goiTen && p.ngu && n - p.lucGoi > 72e5) ket('2 tiếng không ai gọi nên Mil tự tắt mic.');
+  }; setInterval(tich, 50);
+  // Ra nền vẫn nghe (Android giữ mic và hiện biểu tượng đang dùng micro). Quay lại thì kiểm mic còn sống không, vì app khác có thể đã giành.
+  document.addEventListener('visibilitychange', async () => { const p = P; if (document.hidden || !p || !p.mic) return; try { p.sang = await navigator.wakeLock.request('screen'); } catch (e) { } const t = p.mic.getTracks()[0]; if (P !== p) return; if (p.loa.state !== 'running') p.loa.resume(); if (!t || t.readyState === 'ended') try { await moMic(p); } catch (e) { if (P === p) ket('Mic bị app khác giành. Bấm gọi lại.'); } });
   bang.addEventListener('click', (e) => { if (e.target.closest('button') || !P || !P.src.size) return; cat(P); P.bo = !P.xongLuot; P.lucPhat = -9e3; });
   kenh.addEventListener('click', async () => { loaM = !loaM; try { localStorage.setItem('mil-kenh', loaM ? 'loa' : 'goi'); } catch (e) { } veKenh(); if (P && P.thu) try { await moMic(P); } catch (e) { if (P) ket('Chưa đổi được: ' + e.message); } });
   ten.addEventListener('click', () => { goiTen = !goiTen; try { localStorage.setItem('mil-goiten', goiTen ? '1' : '0'); } catch (e) { } veTen(); const p = P; if (p && p.v && p.ws) { p.ngu = false; p.tay = ''; p.chao = 1; const w = p.ws; p.ws = null; p.san = false; try { w.close(); } catch (e) { } noi(p, p.v); } });
