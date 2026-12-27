@@ -49,6 +49,7 @@ window.MilGoi = { tt: '', muc: 0 };
   function gac(p, d, r) {
     const n = performance.now(), g = p.g = p.g || { L: [], T: [], c: 0, he: 1.5, mo: 0 }; if (!goiTen || !p.ngu || !p.nhacChay || !g.mo && !MilNhac.tinh().choi) { if (g.mo) { g.mo = 0; g.he = 1.5; if (p.ngu) MilNhac.im(false); } g.L = []; g.T = []; g.c = 0; return false; }
     if (g.mo) { if (n - g.mo > 600 && r > Math.max(250, g.q * .35)) g.den = Math.min(g.mo + 12000, n + 3500); if (n < g.den) return false; g.mo = 0; g.c = 0; g.he = Math.min(3, g.he * 1.15); g.nghi = n + 1500; MilNhac.im(false); return true; }
+    if (MilNhac.dangKeo()) return true; // tiếng đang kéo, chưa lấy làm mức nền
     g.T.push(d.slice()); if (g.T.length > 30) g.T.shift(); if (g.L.length >= 50 && !(n < g.nghi)) { const q = [...g.L].sort((a, b) => a - b)[Math.floor(g.L.length * .9)]; g.c = r > Math.max(q * g.he, 500) ? g.c + 1 : Math.max(0, g.c - .5);
       if (g.c >= 4) { g.mo = n; g.den = n + 4000; g.q = q; MilNhac.im(true); if (p.san && p.ws.readyState === 1) for (const x of g.T.slice(0, -1)) p.ws.send(JSON.stringify({ realtimeInput: { audio: { data: b64(x.buffer), mimeType: 'audio/pcm;rate=16000' } } })); g.T = []; return false; } }
     g.L.push(r); if (g.L.length > 90) g.L.shift(); return true;
