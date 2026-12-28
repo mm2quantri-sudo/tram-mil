@@ -1,4 +1,4 @@
-// Bến sông: mỗi hồ sơ là một chiếc thuyền, Mil là con cò trắng. GPT vẽ, Trạm nối (xua.js).
+// Bến sông: Mil là con cò trắng. Hai cách nhìn: hồ sơ Mil đang soi (setTasks), hoặc hợp đồng của công ty (setBen, số ở ben-hd.js): thuyền rời kè gần, qua 4 khúc sông để cập phố bên kia, đứng lâu quá thì dạt vào cát.
 (()=>{
 "use strict";
 const host=document.getElementById("mc"),make=()=>document.createElement("canvas"),
@@ -11,6 +11,7 @@ canvas.style.cssText="display:block;width:100%;height:100%;touch-action:none;use
 let c=ctx,W,H,D,w,h,A=0,B=0,R=0,top,end,cols,rows,gap,limit,pan=0,to=0,post,
  zoom=1,seed,hour=null,hr,night,dusk,sun,lights=[],boats=[],lamps=[],waves=[],
  mode="nghi",level=0,focus=null,held=null,raf,paused=false,last=0,time=0,clock=0,dirty=true,build=true;
+let song=null,doi=[],khuc=[],loc=-1,chon=null,mau=null;
 const rand=()=>(seed=seed*16807%2147483647)/2147483647;
 function at(x,y,s=1){c.save();c.translate(x,y);c.scale(s,s)}
 function grad(y,v,...colors){let g=c.createLinearGradient(0,y,0,v);colors.forEach((f,i)=>g.addColorStop(i/(colors.length-1),f));return g}
@@ -112,6 +113,7 @@ function shore(){
  poly("#ffdf9066",-122,-2,-97,19,-23,1,-52,-24);
  for(let i=0;i<10;i++)line("#ffe6a550",.6,-122+2.5*i,-2+2*i,-52+3*i,-24+2.5*i);
  c.restore();
+ if(song)bai();
  for(let i=0;end+i*20<E;i++){
   let y=end+i*20;
   box(grad(y,y+20,night?"#514657":"#af8560","#443939"),0,y,w,20);
@@ -122,6 +124,72 @@ function shore(){
  for(let x of [0,w]){palm(x,end+8,x?-.83:.83);palm(x,top+31,x?-.61:.57)}
  if(hr<9&&!night)box(grad(-A,top+58,"#ffecd591","#ffecd500"),0,-A,w,A+top+58);
  c=ctx;build=false
+}
+// ---- cảnh hợp đồng
+function xep(){ // chia sông thành 4 khúc, khúc 1 sát kè; khúc nào nhiều thuyền mắc thì bãi cát lấn ra
+ khuc=[];doi=[];if(!song||!W)return;
+ let T=song.ds,n=[0,1,2,3].map(i=>T.filter(t=>t.k===i+1).length),q=n.map(a=>max(3.7,Math.sqrt(a))),S=q.reduce((a,b)=>a+b),y=end-4,big=w>700,ds=big?1.45:1,most=max(1,...[1,2,3,4].map(k=>T.filter(t=>t.k===k&&t.m>1).length));
+ for(let i=0;i<4;i++){
+  let hh=(end-top-40)*q[i]/S,ya=y-hh,L=T.filter(t=>t.k===i+1),ket=L.filter(t=>t.m>1).sort((a,b)=>a.ngay-b.ngay),di=L.filter(t=>t.m<2).sort((a,b)=>b.m-a.m||b.ngay-a.ngay),r=ket.length?(big?.15:.17)+(big?.3:.37)*ket.length/most:.05,x0=w*(1-r);
+  khuc.push({i,ya,yb:y,x0,n:L.length,ket:ket.length});
+  let dat=(D,xa,xb,ta,tb,phai)=>{if(!D.length)return;let a=max(18,xb-xa),b=max(14,tb-ta),c=max(1,min(D.length,Math.round(Math.sqrt(D.length*a/b*(big?.62:.86))))),m=ceil(D.length/c),u=a/c,v=b/m;
+   D.forEach((t,j)=>{let e=j%c,f=floor(j/c),g=(f%2?.22:-.22)*u;seed=(t.hat*7919)%2147483646+1;for(let z=0;z<4;z++)rand();
+    let px=phai?xb-(e+.5)*u+g*.6:xa+(e+.5)*u+g*.6;doi.push(Object.assign(t,{X:cl(px+(rand()-.5)*u*.26,xa+6,xb-6),Y:ta+(f+.72)*v+(rand()-.5)*v*.2,dx:0,dy:0,vx:0,vy:0,bob:0,vb:0,s:ds*cl(min(u/30,v/19)/ds,.62,1),ngh:rand()}))})};
+  // sát bãi là thuyền chậm nhất, xa dần ra lòng sông là thuyền mới đi
+  dat(di,big?w*.13:8,x0-(big?26:10),ya+(big?20:34),y-6,true);
+  dat(ket,x0+(big?20:9),w-(big?70:5),ya+12,y-6,false);
+  y=ya
+ }
+ doi.sort((a,b)=>a.Y-b.Y)
+}
+function bai(){
+ for(let u of [...khuc].reverse()){
+  if(!u.ket)continue;let hh=u.yb-u.ya,p=[],lop=(d,f)=>{let g=[w+4,u.ya+6-d*.4];for(let j=0;j<=26;j++){let t=j/26,a=sin(t*PI);g.push(u.x0-d+(1-Math.pow(a,.55))*(w-u.x0)*.55+4*sin(j*1.7+u.i*3)+3*sin(j*.8),u.ya+5-d*.35+t*(hh-8+d*.7))}g.push(w+4,u.yb-2+d*.35);draw(f,0,g)};
+  seed=311+u.i*57;
+  lop(13,night?"#9fb4c91f":"#e9f3dc3d");lop(7,night?"#5b5f7466":"#c9b98a88");lop(2,night?"#4b4a5c":"#b79a68");lop(-5,night?"#5d596a":dusk?"#d9a878":"#dcc18c");
+  c.save();c.beginPath();c.rect(u.x0-4,u.ya,w,hh);c.clip();
+  for(let i=0;i<(w-u.x0)*hh/70;i++){let t=rand(),x=u.x0+18+rand()*(w-u.x0),v=u.ya+16+t*(hh-26);if(x<u.x0+18+(1-Math.pow(sin(t*PI),.55))*(w-u.x0)*.55)continue;oval(i%3?(night?"#7a758433":"#f6e3b255"):(night?"#2f2f4266":"#9a7a4a44"),x,v,2+rand()*6,.7)}
+  c.restore()
+ }
+}
+// 4 dáng thuyền vẽ sẵn 1 lần rồi in ra nhiều chiếc cho nhẹ máy: đang trôi, chậm, mắc cạn, nằm bãi
+function dungMau(){
+ let giu=c;mau=[0,1,2,3].map(m=>{let v=make();v.width=v.height=96*D;c=v.getContext("2d");c.setTransform(D*1.6,0,0,D*1.6,48*D,64*D);c.lineJoin=c.lineCap="round";
+  let cu=m===3,kho=m===2;
+  oval(m<2?"#02192d59":"#3a28145c",1,m<2?1:2,18,m<2?3.4:3);
+  if(m<2)for(let i=0;i<2;i++)line("#d8f3e555",.8,-16-i*4,2+i,-9-i*4,3+i);
+  c.save();if(kho)c.rotate(.13);if(cu)c.rotate(-.17);
+  path(cu?grad(-9,2,"#8d8376","#5d554e","#3b3634"):kho?grad(-9,2,"#a57a4a","#6b4030","#3a2723"):grad(-9,2,"#c98a48","#743828","#341f26"),"M-18 -7 Q-4 -3 19 -9.5 L13 -1.5 Q3 2.4 -13 -1Z");
+  path(cu?"#b5aa98":"#f5be6c","M-17.6 -7 Q-4 -3 18.6 -9.4",1);
+  if(!cu)path(kho?"#3b7470":"#26908a","M-15 -4.4 Q1 -.6 16 -6.4",1.3);
+  if(cu){for(let i=-9;i<12;i+=5)line("#2c282a",.9,i,-4.6,i+1,.6);poly("#2a2527",-3,-3.4,4,-4,3,-.4,-1,0)}
+  else{oval(white,14,-5.4,1.5,.9);oval(ink,14.3,-5.4,.7)}
+  if(m===0){line("#4b3125",1.3,-1,-5,-1,-27);path("#fff0cd","M.4 -27 Q10 -22 13 -10 L.4 -10.5Z");path("#e9cf9b","M-2.2 -24 Q-9 -18 -10 -10.5 L-2.2 -10.5Z");line("#d9a45c",.7,.8,-18.5,10.5,-16.5)}
+  if(m===1){line("#4b3125",1.3,-3,-5,-3,-22);path("#f3dcae","M-1.8 -13 Q5 -13 8 -8 L-1.8 -8.4Z");glow(-3,-22,10,"#ffb52bcc");oval("#ffe19a",-3,-22,2,2.6)}
+  if(kho){path("#8a5a35","M-9 -7 Q-6 -15 0 -13 Q5 -11.6 6 -6.6Z");for(let i=0;i<4;i++)line("#c08a55",.6,-7+i*3.4,-7,-5+i*2.8,-12)}
+  c.restore();
+  if(cu){for(let [x,b] of [[-15,1],[-12,.7],[10,1],[13,.8],[16,.6]])for(let i=-1;i<2;i++)line(night?"#4d6a5a":i?"#7f9a4e":"#5f7f3f",.9,x,2.4,x+i*2.4,2.4-7*b)}
+  return v});
+ c=giu
+}
+function veDoi(){
+ if(!mau)dungMau();
+ // vạch giữa hai khúc: hàng cọc và phao
+ for(let u of khuc){if(!u.i)continue;let y=u.yb;for(let x=w>700?w*.12:6;x<u.x0-14;x+=w>700?34:22){let z=y+sin(time*1.6+x)*.9;oval("#02192d44",x+1,z+2,3.4,1.2);oval("#d9502f",x,z-.6,2.4,2);oval("#ffe6c4",x-.4,z-1.4,1.1,.7)}}
+ for(let t of doi){
+  let tat=loc>=0&&t.vp!==loc,di=t.m<2,b=di?sin(time*1.5+t.X*.3+t.Y)*1.1+t.bob:0,z=t.s*(chon===t.id?1.22:1),S=60*z;
+  c.globalAlpha=tat?.13:1;
+  c.save();c.translate(t.X+(di?sin(time*.35+t.ngh*9)*2.2:0),t.Y+b);if(t.ngh>.5&&!di)c.scale(-1,1);if(di)c.rotate(.03*sin(time*1.2+t.X));else c.rotate((t.ngh-.5)*.16);
+  if(chon===t.id)glow(0,-8*z,30*z,"#ffd97ad0");
+  c.drawImage(mau[t.m],-S/2,-S*2/3,S,S);
+  if(t.xong){line("#5a4636",.9*z,-9*z,-4*z,-9*z,-19*z);path("#fbf7ea",`M${-9*z} ${-19*z} q${4*z} ${-1.6+sin(time*3+t.X)} ${8*z} 0 v${5*z} q${-4*z} ${1.4} ${-8*z} 0Z`)}
+  c.restore()
+ }
+ c.globalAlpha=1
+}
+function veXong(){ // tháng này cập phố bên kia
+ let n=song.xong;if(!n)return;let a=w*.36,b=w-14,m=min(n,w>700?40:16);
+ for(let i=0;i<m;i++){let x=a+(b-a)*(i+.5)/m,y=top+17+(i%2)*6+sin(time*1.3+i)*.7;poly("#4a2c24",x-6,y-2,x+7,y-3,x+4,y+1,x-4,y+1);poly("#fff3d2",x,y-13,x+6,y-3.4,x,y-3.4);poly("#edd3a0",x-1,y-11,x-5,y-3.2,x-1,y-3.2)}
 }
 function ripple(x,y){if(rm.matches)return;waves.push({x,y,t:clock});if(waves.length>9)waves.shift()}
 function water(){
@@ -180,6 +248,7 @@ function layout(){
  });
  post={x:w*.84,y:end-31};
  if(boats.length&&abs(boats[boats.length-1].X-post.x)<84)post.x=w*.5;
+ xep();
  place();
  let a=ceil(w*D),b=ceil(H*D);
  if(bg.width!==a||bg.height!==b||bg.A!==A){bg.width=a;bg.height=b;bg.A=A;build=true}
@@ -188,7 +257,7 @@ function layout(){
 function resize(){
  let a=host.clientWidth||innerWidth,b=host.clientHeight||innerHeight,d=min(2,devicePixelRatio||1);
  if(a===W&&b===H&&d===D)return;
- W=a;H=b;D=d;
+ W=a;H=b;D=d;mau=null;
  canvas.width=a*d;canvas.height=b*d;
  build=true;layout()
 }
@@ -272,14 +341,15 @@ let bird={x:0,y:0},origin,target=null,resume=null,stage="stay",age=0,duration=0,
 function perch(t){
  if(!t)return post;
  if(t.lamp)return{x:t.x,y:end-4};
+ if(t.ngh!==undefined)return{x:cl(t.X+22*t.s,22,w-20),y:t.Y-2};
  let {x,y}=pos(t),off=t.hinh==="phieu"?27:t.hinh==="dongho"?12:46;
  return{x:cl(x+off*zoom,22,w-20),y:y-(t.hinh==="dongho"?12:24)*zoom}
 }
 function think(dt){
  if(!bird.x)bird={...post};
- let g=lamps.find(a=>!a.seen&&clock-a.start>.2),
+ let g=lamps.find(a=>!a.seen&&clock-a.start>.2),chT=chon&&doi.find(t=>t.id===chon),
  job=boats.find(t=>t===resume&&t.dang)||boats.find(t=>t.id===focus)||boats.find(t=>t.dang),
- next=g||job||null;
+ next=g||chT||job||null;
  if(next&&!next.lamp&&(pos(next).y<top+30||pos(next).y>end))next=null;
  if(next!==target){
   if(g&&!target?.lamp)resume=target;
@@ -408,6 +478,7 @@ function render(dt){
   at(x,y+42*zoom);c.scale(1,.5);glow(0,0,92*zoom,"#03111fc0");c.restore();
   boat(t)
  }
+ if(song){veXong();veDoi()}
  c.restore();
  lamps.forEach(lantern);
  heron(dt);
@@ -420,7 +491,7 @@ function loop(n){
  let dt=min(.07,(n-last)/1000);
  last=n;clock+=dt;if(!rm.matches)time+=dt;dirty=waves.length>0;
  let d=new Date(),k=floor((hour??(d.getHours()+d.getMinutes()/60))*4)/4;
- if(k!==hr){hr=k;night=k<5.5||k>=18.25;dusk=!night&&(k>=16.5||k<6.25);build=true}
+ if(k!==hr){hr=k;mau=null;night=k<5.5||k>=18.25;dusk=!night&&(k>=16.5||k<6.25);build=true}
  if(think(dt))dirty=true;
  for(let t of boats){ // dây neo kéo về từ từ, sóng làm thuyền dập dềnh
   if(held?.boat!==t){
@@ -445,9 +516,10 @@ canvas.onpointerdown=e=>{
  if(x>w||y<0||y>h+20)return;
  let mil=hypot(x-bird.x,y-bird.y+28*zoom)<34*zoom,
  lamp=!mil&&lamps.find(g=>abs(x-g.x)<max(22,g.w*.48)&&y>g.y-42&&y<g.y+34),
+ ch=!mil&&!lamp&&song&&y<end&&doi.filter(t=>loc<0||t.vp===loc).map(t=>[t,hypot(t.X-x,(t.Y-8*t.s-y)*1.15)]).sort((a,b)=>a[1]-b[1])[0],
  boat=!mil&&!lamp&&[...boats].reverse().find(t=>{let p=pos(t);return p.y>top&&abs(x-p.x)<58*zoom&&y>p.y-56*zoom&&y<p.y+74});
  canvas.setPointerCapture(e.pointerId);
- held={id:e.pointerId,x,y,mil,lamp,boat,pan,dx:boat?.dx||0,dy:boat?.dy||0,moved:false,t:performance.now()};
+ held={id:e.pointerId,x,y,ch:ch&&ch[1]<26?ch[0]:null,mil,lamp,boat,pan,dx:boat?.dx||0,dy:boat?.dy||0,moved:false,t:performance.now()};
  if(!mil&&!lamp&&!boat&&y>=top&&y<end)ripple(x,y);
  dirty=true
 };
@@ -469,6 +541,7 @@ canvas.onpointerup=e=>{
  if(p.moved||performance.now()-p.t>600){if(p.drag)sound("giay");return}
  if(p.mil){send("avatar");sound("diem")}
  else if(p.lamp){send("cho-mo",{id:p.lamp.id});sound("diem")}
+ else if(p.ch){chon=p.ch.id;ripple(p.ch.X,p.ch.Y);send("ben",{id:p.ch.id});sound("go")}
  else if(p.boat){let q=pos(p.boat);ripple(q.x,q.y);send("task",{id:p.boat.id});sound("go")}
 };
 canvas.onpointercancel=canvas.onlostpointercapture=e=>{if(held?.id===e.pointerId){held=null;dirty=true}};
@@ -479,7 +552,7 @@ canvas.addEventListener("wheel",e=>{if(limit&&!paused){e.preventDefault();to=cl(
  setTasks(list){
   let old=new Map(boats.map(t=>[t.id,t])),now=new Map(list.slice(0,12).map(t=>[t.id,t]));
   boats=[...boats.filter(t=>now.has(t.id)).map(t=>Object.assign(t,now.get(t.id))),...[...now.values()].filter(t=>!old.has(t.id)).map(t=>({...t,dx:0,dy:0,vx:0,vy:0,bob:0,vb:0}))];
-  if(target&&!target.lamp&&!boats.includes(target))target=null;
+  if(target&&!target.lamp&&!boats.includes(target)&&!doi.includes(target))target=null;
   if(!boats.some(t=>t.id===focus))focus=null;
   layout()
  },
@@ -489,6 +562,11 @@ canvas.addEventListener("wheel",e=>{if(limit&&!paused){e.preventDefault();to=cl(
   if(target?.lamp&&!lamps.includes(target))target=null;
   place();dirty=true
  },
+ // o: {ds:[{id,k:1..4,m:0..3,ngay,vp,xong,hat}],xong:số}, null là về cảnh hồ sơ
+ setBen(o){song=o;chon=null;if(target&&!boats.includes(target)&&!target.lamp)target=null;build=true;layout()},
+ locBen(v){loc=v;if(chon&&!doi.some(t=>t.id===chon&&(v<0||t.vp===v)))chon=null;dirty=true},
+ chonBen(id){chon=id||null;dirty=true},
+ getKhuc:()=>khuc.map(u=>({i:u.i,x:w>700?16:10,y:u.ya+A,b:u.yb+A,x0:u.x0,n:u.n,ket:u.ket})),getVung:()=>({top:top+A,end:end+A,w,A,toi:!!(night||dusk)}),
  setMode(m){if(m!==mode&&["nghi","lam","noi","nghe","loi"].includes(m)){mode=m;dirty=true}},
  setLevel(v){v=cl(+v||0);if(abs(v-level)>.03){level=v;dirty=true}},
  focus(id){id=boats.some(t=>t.id===id)?id:null;if(id===focus)return;focus=id;let t=boats.find(t=>t.id===id);if(t)to=cl(t.Y-h/2,0,limit);dirty=true},
