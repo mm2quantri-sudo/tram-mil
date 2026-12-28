@@ -23,7 +23,7 @@
 #xua .ngan[hidden]{display:none}.tv,#xua .ten2 span{}
 :is(body[data-m=xom],body[data-m=ben]):not([data-phu]) .tv{text-shadow:0 1px 2px rgba(10,6,2,.95),0 0 7px rgba(10,6,2,.85)}
 /* Giải trí: đêm trên sân thượng, chữ kem trên nền chàm, không dùng giấy như 3 cảnh xưa */
-body[data-m=giaitri]:not([data-phu]){--nen:#0E1020;--chu:#F4EBD8;--mo:#B9B4C6;--nong:#FFC46B;--dam:#C0392B;--vien:rgba(244,235,216,.24);--tam:rgba(14,16,32,.84);--bo:10px;--phong:'Be Vietnam Pro',system-ui,sans-serif;background:#0E1020}
-body[data-m=giaitri]:not([data-phu]) :is(#gl,#lg,#tin,#molai){display:none}body[data-m=giaitri]:not([data-phu]) .tv{pointer-events:none;text-shadow:0 1px 2px rgba(5,5,15,.95),0 0 8px rgba(5,5,15,.9)}
+body:is([data-m=giaitri],[data-m=dem],[data-m=ga],[data-m=tg]):not([data-phu]){--nen:#0E1020;--chu:#F4EBD8;--mo:#B9B4C6;--nong:#FFC46B;--dam:#C0392B;--vien:rgba(244,235,216,.24);--tam:rgba(14,16,32,.84);--bo:10px;--phong:'Be Vietnam Pro',system-ui,sans-serif;background:#0E1020}
+body:is([data-m=giaitri],[data-m=dem],[data-m=ga],[data-m=tg]):not([data-phu]) :is(#gl,#lg,#tin,#molai){display:none}body[data-m=giaitri]:not([data-phu]) .tv{pointer-events:none;text-shadow:0 1px 2px rgba(5,5,15,.95),0 0 8px rgba(5,5,15,.9)}
 #nhacmini.rap{z-index:3;border:0;border-radius:2px;background:#000;box-shadow:none}#nhacmini.rap .thanh{display:none}#nhacmini.rap .khung{height:100%}
 #nhacz .tudoi{justify-self:start;height:44px;padding:0 0 0 30px;border:0;position:relative;color:var(--mo);text-align:left}#nhacz .tudoi::before{content:'';position:absolute;left:4px;top:15px;width:14px;height:14px;border:1px solid var(--mo)}#nhacz .tudoi[aria-checked=true]{color:var(--chu)}#nhacz .tudoi[aria-checked=true]::before{background:var(--nong);border-color:var(--nong)}
