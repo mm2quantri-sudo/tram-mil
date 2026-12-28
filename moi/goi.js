@@ -22,9 +22,9 @@ window.MilGoi = { tt: '', muc: 0 };
   let P = null; // 1 cuộc gọi: { mic, thu, loa, ws, ... }
 
   // xin vé: gửi khóa công khai qua trạm, chờ máy trả vé mã hóa trong số liệu trạm
-  async function xinVe(p) {
+  async function xinVe(p, ngam) {
     try { const c = JSON.parse(localStorage.getItem(KHO)); if (c && c.het > Date.now() + 6e5) return c; } catch (e) { }
-    dat('xin'); const A = { name: 'ECDH', namedCurve: 'P-256' }, cap = await crypto.subtle.generateKey(A, false, ['deriveBits']), cong = b64(await crypto.subtle.exportKey('raw', cap.publicKey));
+    if (!ngam) dat('xin'); const A = { name: 'ECDH', namedCurve: 'P-256' }, cap = await crypto.subtle.generateKey(A, false, ['deriveBits']), cong = b64(await crypto.subtle.exportKey('raw', cap.publicKey));
     await guiLenh({ loai: 'nhan', tin: '#giong ' + cong }); const den = Date.now() + 75000;
     while (Date.now() < den) {
       await new Promise((z) => setTimeout(z, 1500)); if (p.tat) throw Error(''); const g = So.d && So.d.nguoi && So.d.nguoi[0] && So.d.nguoi[0].giong;
@@ -174,8 +174,10 @@ CHỜ (sau khi gọi nghi): anh có thể đang nói chuyện với người kh�
     p.ngu = false; p.tuMo = true; p.tuGoi = p.luc = n; setTimeout(() => { if (P !== p) return; p.tuGoi = p.luc = performance.now(); if (!gui1(p, t)) { p.tuGoi = 0; p.xet = null; p.ngu = true; moi.forEach((c) => p.daThay.delete(c.id)); p.lucBao = -9e9; } }, 1000);
   }
 
+  // mỗi vé nối được 20 lần: gần hết thì xin sẵn vé mới ở phía sau, khỏi khựng giữa chừng. Vé mới luôn thay vé cũ của cuộc gọi
+  const DVE = 'mil-ve-dem'; function demVe(p, v) { let d = {}; try { d = JSON.parse(localStorage.getItem(DVE)) || {}; } catch (e) { } const k = v.ve.slice(-8); d = { k, n: d.k === k ? d.n + 1 : 1 }; try { localStorage.setItem(DVE, JSON.stringify(d)); } catch (e) { } if (d.n < 14 || p.dangXin || p.chuThoi) return; p.dangXin = true; try { localStorage.removeItem(KHO); } catch (e) { } soGhi('xin sẵn vé mới'); xinVe(p, true).then((x) => { p.v = x; }).catch(() => { }).finally(() => { p.dangXin = false; }); }
   function noi(p, v) {
-    p.san = false; if (M.tt !== 'noi') dat('noi_'); const w = p.ws = new WebSocket(W + encodeURIComponent(v.ve)); w.binaryType = 'arraybuffer'; const tg = new TextDecoder(); let mo = false;
+    p.v = v; demVe(p, v); p.san = false; if (M.tt !== 'noi') dat('noi_'); const w = p.ws = new WebSocket(W + encodeURIComponent(v.ve)); w.binaryType = 'arraybuffer'; const tg = new TextDecoder(); let mo = false;
     w.onopen = () => w.send(JSON.stringify(caiDat(v, p)));
     w.onmessage = (e) => {
       if (p.ws !== w || p.tat) return; const j = JSON.parse(typeof e.data === 'string' ? e.data : tg.decode(e.data));
