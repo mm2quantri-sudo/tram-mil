@@ -1,0 +1,11 @@
+// Cầu sang màn đón sinh viên (trang sv/): mở ngay trong Trạm nên không mất nhạc, không thoát toàn màn hình, không phải gõ địa chỉ. Lúc mở, Trạm thôi đọc tin Zalo ra loa.
+window.MilSV = (() => {
+  const B = document.body; let k = null, dangMo = 0; const ngu = (m) => new Promise((z) => setTimeout(z, m));
+  async function mo(cho) { if (k || dangMo) return; dangMo = 1; const t = Date.now(); if (cho) while (Date.now() - t < 9000 && (Date.now() - t < 1600 || MilGoi.tt === 'noi')) await ngu(150); if (window.MilBang) MilBang.dong(); MilGoi.tatGoi(); B.dataset.sv = '1'; k = document.createElement('iframe'); k.id = 'svk'; k.title = 'Màn đón sinh viên'; k.allow = 'microphone; autoplay; fullscreen; screen-wake-lock'; k.src = 'sv/?nhung=1'; k.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:90;background:#0b1a2b;opacity:0;transition:opacity .6s'; k.onload = () => { k.style.opacity = 1; k.contentWindow.focus(); }; B.append(k); dangMo = 0; }
+  function dong(goiLai) { if (!k) return; const x = k; k = null; x.style.opacity = 0; setTimeout(() => x.remove(), 650); delete B.dataset.sv; if (goiLai) setTimeout(() => { if (!MilGoi.nhinCuoc()) document.querySelector('#goi').click(); }, 700); else MilNhac.raGoi(); }
+  const KHAI = [{ name: 'man_sinh_vien', description: 'Chuyển sang màn đón, chào sinh viên, tân sinh viên (có slide, thi tính với Mil, Công trường gọi). Anh nói chuyển sang giao diện sinh viên, tân sinh viên, màn chào các bạn, slide sinh viên thì gọi. Trước khi gọi chỉ nói 1 câu ngắn mời các bạn nhìn lên màn hình.', parameters: { type: 'OBJECT', properties: {} } }];
+  const DAN = 'Trạm CÓ màn riêng để đón sinh viên: gọi man_sinh_vien, đừng nói là chưa có.';
+  const goi = (p, f) => { if (f.name !== 'man_sinh_vien') return null; mo(true); return { ket_qua: 'đang chuyển sang màn đón sinh viên. Nếu chưa nói gì thì nói đúng 1 câu ngắn mời các bạn nhìn lên màn hình, rồi thôi' }; };
+  const lenh = (x) => { const t = String(x).normalize('NFC').toLowerCase(); if (t.length > 70 || !/(sinh viên)/.test(t) || !/(mở|chuyển|qua|sang|vào|bật|màn|giao diện|slide)/.test(t)) return false; mo(); return true; };
+  return { KHAI, DAN, goi, lenh, mo, dong, dang: () => !!k };
+})();
