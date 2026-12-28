@@ -194,7 +194,7 @@ function house(t){
    if(i<3&&q>=75){
     let u=x+a/3;
     beam(u,b,2,u,b,z-4,a*.42,dark);
-    beam(u,b,3,u,b,z-8,a*.29,night?gold:"#844222");
+    beam(u,b,3,u,b,z-8,a*.29,(t.den??night)?gold:t.den===false?"#2a1c1c":"#844222");
     beam(u,b,2,u,b,z-4,1,dark)
    }
   }
@@ -205,7 +205,7 @@ function house(t){
   if(q>=75){
    beam(-a,b,z-3,a,b,z-3,6,"#4c2417");
    beam(-a,b,z-5,a,b,z-5,1,"#d38a3e");
-   if(night)glow(-12,-25,28,"#ffc03577")
+   if(t.den??night)glow(-12,-25,28,"#ffc03577")
   }
   if(q>=50)beam(-a,0,z+17,a,0,z+17,3);
   if(high&&q>=50){dot(gold,-6,-45,6,8);line(dark,2,-10,-45,-2,-45)}
@@ -233,7 +233,7 @@ function house(t){
   person(-33,-2,false,.58);
   for(let j=0;j<6;j++){let d=(time*2+j/6)%1;dot(gold,-28+16*d,-6-10*sin(d*PI),1,.6)}
  }
- if(p===100&&!well)for(let j=0;j<5;j++){let d=(time*.23+j/5)%1;dot("#fff5dc55",25+9*d+3*sin(d*8),-61-25*d,2+4*d)}
+ if(p===100&&!well&&t.den!==false)for(let j=0;j<5;j++){let d=(time*.23+j/5)%1;dot("#fff5dc55",25+9*d+3*sin(d*8),-61-25*d,2+4*d)}
  c.restore()
 }
 function person(x,v,mail,s=1){
@@ -342,8 +342,9 @@ function render(){
  buffalo();
  if(night){
   box("#0b1a4258",0,-A,w,A+M+B);
+  for(let t of tasks)if(t.den===false){c.save();c.translate(t.x,t.y-14*unit);c.scale(1,.72);glow(0,0,82*unit,"#060d22c8");c.restore()}
   c.globalCompositeOperation="lighter";
-  for(let t of tasks)if((t.pct??100)>=75&&t.hinh!=="dongho")glow(t.x-6*unit,t.y-24*unit,46*unit,"#ff9a2a66");
+  for(let t of tasks)if((t.pct??100)>=75&&t.hinh!=="dongho"&&t.den!==false)glow(t.x-6*unit,t.y-24*unit,(t.den?66:46)*unit,t.den?"#ffab3a99":"#ff9a2a66");
   glow(road(y)+12*big,y-20*big,30*big,"#ffb64a40");
   c.globalCompositeOperation="source-over"
  }
@@ -408,7 +409,7 @@ canvas.addEventListener("wheel",e=>{if(M>h&&!paused){e.preventDefault();to=cl(to
 (window.MilKieu=window.MilKieu||{}).xom={
  canvas,
  setTasks(list){
-  let old=new Map(tasks.map(t=>[t.id,t])),now=new Map(list.slice(0,12).map(t=>[t.id,t]));
+  let old=new Map(tasks.map(t=>[t.id,t])),now=new Map(list.slice(0,18).map(t=>[t.id,t]));
   tasks=[...tasks.filter(t=>now.has(t.id)).map(t=>Object.assign(t,now.get(t.id))),...[...now.values()].filter(t=>!old.has(t.id)).map(t=>({...t,lift:0,v:0,goal:0}))];
   if(!tasks.some(t=>t.id===focus))focus=null;
   layout();place()
