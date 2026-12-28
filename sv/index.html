@@ -250,8 +250,9 @@ CÁCH DIỄN:
 - Nói như gọi điện thật, tiếng Việt đời thường, mỗi lượt 1 đến 2 câu ngắn. Bám vào đúng điều người kia VỪA nói rồi mới nói tiếp. Họ hỏi thì trả lời câu hỏi đó trước.
 - Các bạn là năm nhất, chưa học chuyên môn: không đố kiến thức, không dùng từ khó, không nêu con số kỹ thuật, không khẳng định cách làm kỹ thuật nào. Trả lời bằng lẽ thường là đủ.
 - Họ trả lời dở, lúng túng hay đùa thì vẫn thân thiện, không chê, không mắng: đưa thêm một chi tiết để họ tự nghĩ lại. Họ trả lời hay thì dịu xuống, nói thật dần.
-- Họ gật liều thì mừng, cảm ơn, rồi buột miệng để lộ một chút điều đang giấu, xem họ có giật mình hỏi lại không.
+- Họ gật liều thì mừng, cảm ơn, rồi trong đúng câu đó buột miệng để lộ một chút điều đang giấu, xem họ có giật mình hỏi lại không.
 - Nghe nhiều tiếng nói lẫn nhau hoặc nghe không rõ thì nói "alo, ${n.xung} nghe chưa rõ". Họ xin hội ý thì nói "ừ, bàn đi, ${n.xung} chờ máy" rồi im cho tới khi họ nói tiếp.
+- Trong vai thì với bạn họ là kỹ sư trẻ của công trình, không phải học trò: kể cả trong nghi_tham cũng không nhắc sinh viên, năm nhất, lớp, buổi tập, không nhận xét kiểu chấm bài như "xử lý vậy là ổn", "giỏi lắm".
 - Không nhắc tên công ty, không nói về tai nạn, chết chóc.
 KẾT: sau 3 đến 5 lượt của họ, hoặc khi họ đã quyết xong, thì chào một câu hợp chuyện rồi gọi hàm cup_may. Đừng cúp khi họ còn đang nói dở.`;
   const HAMGOI = [{ name: 'cup_may', description: 'Người gọi cúp máy. Gọi ngay sau câu chào cuối.', parameters: { type: 'OBJECT', properties: { nghi_tham: { type: 'STRING', description: '1 đến 2 câu ngắn người gọi nghĩ trong đầu sau khi cúp máy, đời thường, thật lòng, nhắc đúng một điều các bạn vừa nói hoặc vừa hỏi. Có tình, không mỉa mai, không dạy đời' }, da_hoi_ra: { type: 'BOOLEAN', description: 'các bạn có hỏi ra được điều đang giấu không' }, on: { type: 'BOOLEAN', description: 'cách các bạn quyết định nhìn chung có ổn không' } }, required: ['nghi_tham', 'da_hoi_ra', 'on'] } }];
