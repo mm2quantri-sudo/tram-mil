@@ -74,7 +74,7 @@
   const lay = (k, m) => { try { return localStorage.getItem(k) || m; } catch (e) { return m; } }, dat = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { } };
 
   // ---- kiểu họp: họp thường, Cầu nối; công tắc Dịch đi kèm kiểu nào cũng được
-  const KK = 'mil-cabin-kieu', KD = 'mil-cabin-dich'; let kieu = lay(KK, 'caunoi') === 'thuong' ? 'thuong' : 'caunoi', dichM = lay(KD, '') === '1';
+  const KK = 'mil-cabin-kieu', KD = 'mil-cabin-dich'; let kieu = !window.MIL_ERP || lay(KK, 'caunoi') === 'thuong' ? 'thuong' : 'caunoi', dichM = lay(KD, '') === '1';
   const oN = $('#o');
   function veKieu() { document.body.dataset.kieu = kieu; document.body.dataset.dich = dichM ? '1' : '0'; document.querySelectorAll('[data-kieu-nut]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.kieuNut === kieu))); $('#dichm').checked = dichM; oN.placeholder = dichM ? 'Hỏi Mil, hoặc gõ tiếng Việt rồi bấm Câu để nói' : 'Hỏi Mil về buổi họp này'; }
   document.querySelectorAll('[data-kieu-nut]').forEach((b) => b.addEventListener('click', () => { kieu = b.dataset.kieuNut; dat(KK, kieu); veKieu(); }));

@@ -53,3 +53,6 @@ textarea{width:100%;padding:12px;border:1px solid var(--vien2);border-radius:8px
 #khoa{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:rgba(20,22,21,.4)}#khoa form{width:min(460px,92vw);display:grid;gap:12px;padding:18px;background:var(--mat);border-radius:12px}#khoa label{display:grid;gap:6px}#khoa input{min-height:44px;padding:0 12px;border:1px solid var(--vien2);border-radius:8px}
 @media (min-width:1000px){main{grid-template-columns:minmax(0,1fr) minmax(360px,440px);grid-template-rows:minmax(0,1fr)}#tra{max-height:none;border-top:1px solid var(--vien);border-left:2px solid var(--chu);box-shadow:none}#tra[hidden]{display:grid!important;visibility:hidden}#tra:not([hidden])~#cuoi{display:block}}
 @media (max-width:700px){#tt span{display:none}h1{font-size:15px}header{padding:8px 12px}#gio{margin-left:0}#f .hang{flex-wrap:wrap}.o{flex:1 1 100%}}
+
+/* 30/12: Trạm của anh Kiên chỉ dùng kiểu họp thường, chọn kiểu họp chỉ có ở bản ERP */
+body:not([data-erp]) .kieu{display:none}
