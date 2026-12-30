@@ -136,3 +136,7 @@ body>#goibang:is([data-cai],[data-chu],[data-t=loi],:has(#gatdau:not([hidden])),
 #goibang[data-cai] .kenh:not([hidden]){display:flex!important;align-items:center;justify-content:space-between;gap:12px}
 :is(#form,body)>#goibang #gatdau{margin:0 10px 10px 0}
 #goibang[data-t=cho][data-nghe] i{background:var(--nong);transform:scale(1.5)}
+
+/* 30/12: khung Mở nhanh */
+#hopkieu{max-height:calc(100dvh - 84px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain}#mocong{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:16px}#mocong button{min-height:50px;padding:0 8px;border:1px solid var(--ke);background:var(--n1,transparent);font:600 15px/1.2 'Be Vietnam Pro',system-ui,sans-serif;color:var(--c0)}#mocong button[hidden]{display:none}
+@media(max-width:759px){#phu #giaov{display:none}footer{padding-bottom:max(22px,calc(env(safe-area-inset-bottom) + 10px))}#phu{order:-1}#phu:not(:has(button:not([hidden]):not(#giaov))){display:none}}
