@@ -56,3 +56,4 @@ textarea{width:100%;padding:12px;border:1px solid var(--vien2);border-radius:8px
 
 /* 30/12: Trạm của anh Kiên chỉ dùng kiểu họp thường, chọn kiểu họp chỉ có ở bản ERP */
 body:not([data-erp]) .kieu{display:none}
+h1 img{display:inline-block;vertical-align:middle;margin-right:6px}
