@@ -1,3 +1,5 @@
+// Màn Phiên dịch họp đang mở ở thẻ khác trên máy này thì Trạm nhường hẳn: chuyển sang trang chờ im lặng, không nghe, không nói, không nhạc
+{ const di = () => location.replace('dich/cho.html'); let m = 0; try { m = +localStorage.getItem('mil-dich-mo') || 0; } catch (e) { } if (window.top === window) { if (Date.now() - m < 45000) di(); if ('BroadcastChannel' in window) new BroadcastChannel('mil-dich').onmessage = (e) => { if (e.data === 'mo') di(); }; } }
 // Khi đang xem các mảng số liệu, hoạt cảnh 3D thu vào góc nên chỉ vẽ khoảng 8 hình mỗi giây cho nhẹ máy.
 { const g = window.requestAnimationFrame.bind(window); window.MIL_CHAM = false; window.MIL_VE = g; window.requestAnimationFrame = (f) => window.MIL_CHAM ? (setTimeout(() => g(f), 115), 0) : g(f); }
 

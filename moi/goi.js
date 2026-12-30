@@ -25,14 +25,16 @@ window.MilGoi = { tt: '', muc: 0 };
   async function xinVe(p, ngam) {
     try { const c = JSON.parse(localStorage.getItem(KHO)); if (c && c.het > Date.now() + 6e5) return c; } catch (e) { }
     if (!ngam) dat('xin'); const A = { name: 'ECDH', namedCurve: 'P-256' }, cap = await crypto.subtle.generateKey(A, false, ['deriveBits']), cong = b64(await crypto.subtle.exportKey('raw', cap.publicKey));
-    await guiLenh({ loai: 'nhan', tin: '#giong ' + cong }); const den = Date.now() + 75000;
+    // đường trung gian đôi lúc trả lời chậm: không bỏ cuộc gọi vì một lần chậm, chờ vé tiếp và gửi lại
+    let lanGui = 0, loiGui = ''; const guiXin = () => { lanGui = Date.now(); guiLenh({ loai: 'nhan', tin: '#giong ' + cong }).then(() => { loiGui = ''; }, (e) => { loiGui = e.message || 'lỗi'; }); }; guiXin(); const den = Date.now() + 75000;
     while (Date.now() < den) {
+      if (/Khóa không đúng/.test(loiGui)) throw Error(loiGui); if (Date.now() - lanGui > (loiGui ? 4000 : 20000)) guiXin();
       await new Promise((z) => setTimeout(z, 1500)); if (p.tat) throw Error(''); const g = So.d && So.d.nguoi && So.d.nguoi[0] && So.d.nguoi[0].giong;
       if (!g || g.k !== cong.slice(-16)) { docNgay(); continue; } if (g.loi) throw Error('Máy văn phòng chưa xin được vé. ' + g.loi);
       const bit = await crypto.subtle.deriveBits({ name: 'ECDH', public: await crypto.subtle.importKey('raw', bin(g.p), A, false, []) }, cap.privateKey, 256), aes = await crypto.subtle.importKey('raw', bit, 'AES-GCM', false, ['decrypt']);
       const v = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bin(g.iv) }, aes, bin(g.d)))); try { localStorage.setItem(KHO, JSON.stringify(v)); } catch (e) { } return v;
     }
-    throw Error('Máy văn phòng chưa trả lời. Kiểm tra máy còn bật không rồi gọi lại.');
+    throw Error(loiGui ? 'Mạng tới máy văn phòng đang chậm. Chờ một lát rồi gọi lại.' : 'Máy văn phòng chưa trả lời. Kiểm tra máy còn bật không rồi gọi lại.');
   }
 
   // mic: gom 40 ms một, đổi về 16 kHz
