@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Phiên dịch họp | Trạm Mil</title><link rel="icon" href="../logo.svg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600&display=swap"><link rel="stylesheet" href="dich.css?v=1"></head>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600&display=swap"><link rel="stylesheet" href="dich.css?v=2"></head>
 <body>
-<header><h1>Phiên dịch họp</h1><p id="tt" role="status" data-k="tat"><i></i><span>Đã dừng, không gửi tiếng đi đâu</span></p><span id="gio"></span><button id="moi" type="button">Buổi mới</button><a href="../">Về Trạm</a></header>
+<header><h1>Phiên dịch họp</h1><p id="tt" role="status" data-k="tat"><i></i><span>Đã dừng, không gửi tiếng đi đâu</span></p><span id="gio"></span><button id="kb" type="button">Hồ sơ khách</button><button id="moi" type="button">Buổi mới</button><a href="../">Về Trạm</a></header>
 <section id="dk" aria-label="Điều khiển">
  <button id="nghe" type="button" class="chinh" aria-pressed="false">Nghe cuộc họp</button>
  <button id="toi" type="button" aria-pressed="false">Nghe tôi</button>
@@ -13,8 +13,8 @@
 <main>
  <section id="loi" aria-label="Lời trong họp" tabindex="0">
   <div id="dau">
-   <ol><li>Vào Meet bằng Chrome trên máy này, đeo tai nghe.</li><li>Bấm <b>Nghe cuộc họp</b>, chọn thẻ Meet, bật <b>Chia sẻ cả âm thanh của thẻ</b>.</li><li>Khách nói tiếng nước ngoài thì bản dịch hiện ở đây. Tiếng Việt để nguyên.</li></ol>
-   <p>Khách không nghe, không thấy gì từ màn này. <b>Nghe tôi</b> dùng micro riêng: tắt mic trong Meet không tắt mic ở đây.</p>
+   <ol><li>Vào Meet hoặc Zoom bằng Chrome trên máy này, đeo tai nghe.</li><li>Bấm <b>Nghe cuộc họp</b>, chọn thẻ đang họp, bật <b>Chia sẻ cả âm thanh của thẻ</b>. Họp bằng app Zoom thì chọn <b>Toàn bộ màn hình</b> và bật âm thanh hệ thống.</li><li>Khách nói tiếng nước ngoài thì bản dịch hiện ở đây. Tiếng Việt để nguyên.</li></ol>
+   <p>Khách không nghe, không thấy gì từ màn này. <b>Nghe tôi</b> dùng micro riêng: tắt mic trong phòng họp không tắt mic ở đây.</p>
    <div class="xin"><p>Nên báo khách một câu trước khi bật:</p><p lang="en" id="cx">I'm using an AI assistant for translation and notes. Is that okay with you?</p><button type="button" data-chep="cx">Chép câu này</button></div>
   </div>
   <div id="ds" role="log"></div>
@@ -27,6 +27,7 @@
  <section id="yc" aria-label="Yêu cầu của khách"><div class="hang"><h2>Yêu cầu của khách</h2><button type="button" id="cn">Cập nhật</button></div><div id="yd"><p class="mo">Mil tự gom khi khách nói.</p></div><button type="button" id="tk">Tóm tắt buổi họp</button></section>
 </main>
 <dialog id="tom"><h2>Tóm tắt buổi họp</h2><div id="tn"></div><div class="hang"><button type="button" id="tch" class="chinh">Chép</button><button type="button" id="ttai">Tải file</button><button type="button" id="tdong">Đóng</button></div></dialog>
+<dialog id="hk"><h2>Hồ sơ khách</h2><p class="mo">Mil đọc phần này để dịch câu trả lời và gợi ý cho đúng chuyện. Chỉ lưu trên máy này.</p><textarea id="ko" rows="14" aria-label="Hồ sơ khách" placeholder="Dán thông tin về khách, việc đã chốt, việc cần bàn hôm nay"></textarea><div class="hang"><button type="button" id="kl" class="chinh">Lưu</button><button type="button" id="kx">Xóa</button></div></dialog>
 <div id="khoa" hidden><form><h2>Dán khóa Trạm Mil</h2><label>Dán nguyên đường link Trạm Mil hoặc riêng khóa<input type="text" autocomplete="off"></label><p role="status"></p><div class="hang"><button type="submit" class="chinh">Mở</button><button type="button">Để sau</button></div></form></div>
-<script src="../so.js"></script><script src="dich.js?v=2"></script>
+<script src="../so.js"></script><script src="dich.js?v=3"></script>
 </body></html>

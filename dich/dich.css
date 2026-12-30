@@ -27,3 +27,5 @@ dialog{width:min(720px,calc(100vw - 32px));max-height:86vh;overflow:auto;border:
 #khoa{position:fixed;inset:0;display:grid;place-items:center;background:rgba(2,8,12,.8);padding:16px}#khoa form{width:min(460px,100%);display:grid;gap:12px;padding:22px;background:var(--mat);border-radius:14px}#khoa label{display:grid;gap:6px}
 @media(max-width:860px){body{height:auto;min-height:100%}main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(280px,52vh) auto auto}#loi{grid-row:auto}#cuoi{bottom:auto;top:calc(52vh - 60px)}header{flex-wrap:wrap;gap:8px 12px}#kq,#yc{max-height:none}}
 .k:last-child{border:0;padding-bottom:0}#loi,#kq,#yc{scrollbar-width:thin;scrollbar-color:var(--vien) transparent}
+
+#hk{width:min(860px,calc(100vw - 32px))}#hk[open]{display:grid;gap:12px}#ko{width:100%;box-sizing:border-box;min-height:40vh}
