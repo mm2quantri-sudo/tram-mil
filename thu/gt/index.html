@@ -300,7 +300,10 @@ function vePhao(dt){for(let i=TEN.length;i--;){const q=TEN[i];q.t+=dt;if(q.t>.75
 
 // ---- tiếng
 const NHAC={dem:'dem.mp3?v=6',no:'no.mp3?v=6',bai:'bai.mp3?v=6',chuyen:'chuyen.mp3?v=6',nen:'nen.mp3?v=6',phao:'phao.mp3?v=6'},NHIPB=()=>am&&am.nhip||.75;let am=null,ac=null,tieng=false;
-function batTieng(b){if(b&&!ac){ac=CHA&&CHA.GT_AC||new(window.AudioContext||webkitAudioContext)();am=nhacNamMoi(ac,ac.destination,NHAC,{CH,NO})}if(ac)b?ac.resume():ac.suspend();tieng=b;if(b)am.khop(con);$('#bl').textContent=b?'Tắt tiếng':'Bật tiếng';$('#bl').setAttribute('aria-pressed',b)}
+// iPad khóa đường tiếng nửa giây khi Trạm tắt mic: canh liên tục, bị khóa thì mở lại, chạy được là phát tiếp đúng chỗ. Kẹt quá 1 giây thì mượn loa mà Mil đang nói
+let ketTu=0,chayRoi=false,muon=false;setInterval(()=>{if(!ac||!tieng||document.hidden)return;const n=performance.now();if(ac.state==='running'){ketTu=0;if(!chayRoi){chayRoi=true;am.khop(con)}return}chayRoi=false;ketTu=ketTu||n;try{const r=ac.resume();r&&r.catch(()=>{})}catch(e){}
+  if(n-ketTu>1000&&!muon&&CHA&&CHA.GT_LOA){const l=CHA.GT_LOA();if(l&&l!==ac&&l.state==='running'){muon=true;am.dung();ac=l;am=nhacNamMoi(ac,ac.destination,NHAC,{CH,NO});am.khop(con);chayRoi=true;ketTu=0}}},150);
+function batTieng(b){if(b&&!ac){ac=CHA&&CHA.GT_AC||new(window.AudioContext||webkitAudioContext)();am=nhacNamMoi(ac,ac.destination,NHAC,{CH,NO})}if(ac&&b)try{const r=ac.resume();r&&r.catch(()=>{})}catch(e){}tieng=b;if(b){chayRoi=ac.state==='running';am.khop(con)}else am.dung();$('#bl').textContent=b?'Tắt tiếng':'Bật tiếng';$('#bl').setAttribute('aria-pressed',b)}
 
 // ---- dòng thời gian
 let giayCu=null,pha='',tr=performance.now(),Bcu=-1,phaoKe=0,cham=0;
@@ -363,13 +366,13 @@ const dat=s=>{lech=DICH-Date.now()-lechGio-(CHA&&(CHA.GT_LECH+CHA.GT_GIO)||0)-s*
 $('#b10').onclick=()=>{dat(21);LV=17.5};$('#bj').onclick=()=>{LV=null;mocVao=1;dat(-NO-CH+3.4)};$('#bt').onclick=()=>{LV=null;mocVao=performance.now()+2500;lech=0;giayCu=null;PH.length=TEN.length=0;if(am&&tieng)am.khop(con)};$('#bl').onclick=()=>batTieng(!tieng);
 $('#nhay').addEventListener('pointerdown',e=>{const B=-con()-NO;if(pha!=='moi'||B>=CH-.2)return;e.stopPropagation();lech+=(CH-.15-B)*1000;giayCu=null;if(am&&tieng)am.khop(con,.7)});
 const ve=()=>{if(CHA)CHA.GT_DONG();else location.href='../'};$('#ve').onclick=()=>{if(am)am.dung();ve()};
-addEventListener('pointerdown',()=>{if(!tieng)batTieng(true)});
+addEventListener('pointerdown',()=>{if(!tieng)batTieng(true);else if(ac&&ac.state!=='running')ac.resume()},true);
 $('#san').addEventListener('pointerdown',e=>{if(pha==='moi'&&-con()-NO<CH-1)phao(e.clientX,H-e.clientY)});
 fetch('../../manifest.webmanifest?t='+Date.now(),{method:'HEAD',cache:'no-store'}).then(r=>{const l=Date.parse(r.headers.get('date'))+500-Date.now();if(Math.abs(l)>3000&&Math.abs(l)<864e5&&!lech&&!CHA){lechGio=l;if(am&&tieng)am.khop(con)}}).catch(()=>{});
 window.__va=x=>{LV=x};window.__thu=s=>{LV=1e9;lech=DICH-Date.now()-s*1000;giayCu=null};
 const mo=()=>{xep();hat()};addEventListener('resize',mo);
 Promise.race([Promise.all([document.fonts.load("300 80px Saira",'2026'),document.fonts.load("400 80px 'Dela Gothic One'",'2027 Happy')]),new Promise(r=>setTimeout(r,2500))]).then(()=>{mo();if(CHA){if(CHA.GT_AC&&!ac){ac=CHA.GT_AC;am=nhacNamMoi(ac,ac.destination,NHAC,{CH,NO})}
-  window.gtBat=voi=>{GOC=CHA.GT_LOI;if(location.hash==='#lai')dat(16);xep();DAI=voi?1700:2800;mocVao=performance.now()+(voi?60:450);tr=performance.now();requestAnimationFrame(khung);if(CHA.GT_AC&&CHA.GT_AC.state==='running')batTieng(true)};LOI.pause(true)}else{if(location.hash==='#lai')dat(16);mocVao=performance.now()+1500;requestAnimationFrame(khung)}});document.fonts.ready.then(()=>{if(W)mo()});
+  window.gtBat=voi=>{GOC=CHA.GT_LOI;if(location.hash==='#lai')dat(16);xep();DAI=voi?1700:2800;mocVao=performance.now()+(voi?60:450);tr=performance.now();requestAnimationFrame(khung);if(CHA.GT_AC||CHA.GT_LOA&&CHA.GT_LOA())batTieng(true)};LOI.pause(true)}else{if(location.hash==='#lai')dat(16);mocVao=performance.now()+1500;requestAnimationFrame(khung)}});document.fonts.ready.then(()=>{if(W)mo()});
 }
 </script>
 </body>
