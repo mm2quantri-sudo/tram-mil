@@ -271,46 +271,85 @@ void main(){float c=cos(phase*.16+tilt.x*.5),s=sin(phase*.16+tilt.x*.5),kx=.30+t
  gl_FragColor=vec4(c,0.);
  }`
   );
-  const gioNen = uniform(0);
+  const gioNen = uniform(0), nenT = new T.WebGLRenderTarget(1, 1, { depthBuffer: false, stencilBuffer: false });
+  const nenP = pass({ ...U, gioNen }, `varying vec2 v;uniform vec2 screenSize,origin;uniform float radius,gioNen;
+// Rạng đông 2027 trên thành phố khối vuông: bảng màu trời và quầng sáng theo bản vẽ của GPT, phần thành phố viết gọn cho iPad.
+float n27_h(vec2 p){vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float n27_n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(n27_h(i),n27_h(i+vec2(1.,0.)),f.x),mix(n27_h(i+vec2(0.,1.)),n27_h(i+1.),f.x),f.y);}
+float n27_g(float x){return exp(-x*x);}
+vec3 n27_troi(vec2 uv,float x,float asp,float t,vec2 loi,float bk,float sx){
+ float y=uv.y,h=y-.30,am=exp(-abs(x-sx)*1.65);
+ vec3 c=mix(vec3(.018,.029,.082),vec3(.056,.080,.182),1.-smoothstep(.48,1.05,y));
+ c=mix(c,vec3(.145,.155,.292),1.-smoothstep(.375,.66,y));
+ c=mix(c,vec3(.335,.225,.36),1.-smoothstep(.325,.465,y));
+ c=mix(c,vec3(.74,.345,.30),1.-smoothstep(.298,.371,y));
+ c=mix(c,vec3(1.,.72,.43),(1.-smoothstep(.295,.331,y))*(.35+.65*am));
+ c+=vec3(.20,.13,.06)*n27_g(h*40.)*am;
+ vec2 q=vec2(x*2.2+t*.004,h*17.);float m=.6*n27_n(q+3.)+.28*n27_n(q*2.1+9.)+.12*n27_n(q*4.3);
+ c+=vec3(.16,.07,.07)*(smoothstep(.36,.78,m)-.35)*n27_g((h-.075)*8.);
+ vec2 d=(uv-loi)*vec2(asp,1.);float l=length(d),r=clamp(bk*2.3+.04,.2,.43),e=abs(l-r),duoi=1.-smoothstep(-.24,.24,d.y);
+ c+=mix(vec3(.31,.39,.65),vec3(1.,.585,.315),duoi)*(.13*n27_g(e/.0022)+.05*n27_g(e/.010)+.03*n27_g(e/.05))*(.35+.65*duoi);
+ return c;}
+vec3 nen27(vec2 uv,float asp,float t,vec2 loi,float bk){
+ float x=(uv.x-.5)*asp,sx=(loi.x-.5)*asp-.135*min(asp,1.35);
+ vec3 c=n27_troi(uv,x,asp,t,loi,bk,sx);
+ if(uv.y<.30){
+  float am=exp(-abs(x-sx)*1.9);
+  vec3 suong=mix(vec3(.34,.24,.38),vec3(.95,.60,.36),am),rd=normalize(vec3(x,uv.y-.30,.82)),ro=vec3(3.4,5.2,t*.16);
+  float s=2.5/-rd.y;vec2 inv=1./max(abs(rd.xz),1e-4),buoc=vec2(rd.x<0.?-1.:1.,1.),p=ro.xz+rd.xz*s,o=floor(p),bien;
+  bien=(o+max(buoc,0.)-p)*buoc*inv;float xa=60.;vec3 mau=suong;
+  if(s<48.){
+   for(int i=0;i<44;i++){
+    float a=n27_h(o),b=n27_h(o+37.),cao=.22+1.15*a*a+(b>.86?1.3*a:0.);if(n27_h(floor(o/4.)+5.)<.16)cao*=.3;
+    float le=.07+.07*b,ra=s+min(bien.x,bien.y);
+    // hộp nhà trong ô, chừa khe đường
+    vec3 lo=vec3(o.x+le,-.1,o.y+le),hi=vec3(o.x+1.-le,cao,o.y+1.-le),t0=(lo-ro)/rd,t1=(hi-ro)/rd,g=min(t0,t1),k=max(t0,t1);
+    float vao=max(max(g.x,g.y),g.z),het=min(min(k.x,k.y),k.z);
+    if(vao<het&&vao>0.){
+     xa=vao;vec3 q=ro+rd*vao;float doBat=step(.955,n27_h(o+71.));
+     vec3 giay=mix(mix(vec3(.40,.45,.57),vec3(.90,.86,.80),n27_h(o+11.)),vec3(.88,.075,.035),doBat);
+     float day=.35+.65*clamp(q.y/1.1,0.,1.);
+     if(g.y>=max(g.x,g.z)){vec2 w=min(q.xz-lo.xz,hi.xz-q.xz);float mep=1.-smoothstep(.0,.03+.0012*vao,min(w.x,w.y));mau=giay*(vec3(.20,.22,.33)+vec3(.42,.24,.14)*am)+vec3(.55,.34,.20)*mep*(.25+.75*am);}
+     else{bool ben=g.x>g.z;float nang=ben?((ro.x+rd.x*vao>o.x+.5)==(x<sx)?.95:.12):.05;
+      mau=giay*(vec3(.085,.10,.18)*day+vec3(.95,.46,.20)*nang*day*(.35+.65*am));
+      vec2 w=vec2(ben?q.z:q.x,q.y)*vec2(7.,8.),cw=floor(w),fw=abs(fract(w)-.5);
+      float den=step(.80,n27_h(cw+o*13.1))*step(fw.x,.27)*step(fw.y,.30)*(1.-smoothstep(16.,34.,vao));
+      den*=.55+.45*sin(t*.5+n27_h(cw+o)*40.);mau+=vec3(1.,.66,.30)*den*.85*(1.-doBat);}
+     break;}
+    float dat=ro.y/-rd.y;if(dat<ra){xa=dat;mau=vec3(.055,.055,.10)+vec3(.30,.14,.07)*am*.5;break;}
+    if(bien.x<bien.y){s=s*1.;bien.x+=inv.x;o.x+=buoc.x;}else{bien.y+=inv.y;o.y+=buoc.y;}
+   }
+   if(xa>59.)mau=suong;
+  }
+  vec3 q=ro+rd*min(xa,60.);
+  float mu=1.-exp(-pow(xa*.030,2.1));mu=max(mu,(1.-smoothstep(.0,.75,q.y))*.34*n27_n(q.xz*.35+vec2(t*.05,0.)));
+  c=mix(mau,suong,clamp(mu,0.,1.));
+  c=mix(c,n27_troi(vec2(uv.x,.30),x,asp,t,loi,bk,sx),smoothstep(.275,.30,uv.y));
+  c*=.42+.58*smoothstep(0.,.25,uv.y);
+ }
+ vec2 vg=uv-.5;c*=1.-.35*dot(vg,vg)*2.;
+ return c;}
+
+void main(){vec3 c=nen27(v,screenSize.x/screenSize.y,gioNen,vec2(origin.x/screenSize.x,1.-origin.y/screenSize.y),radius/screenSize.y);gl_FragColor=vec4(clamp(c,0.,1.),1.);}`);
   const finish = pass(
     {
       ...U,
-      gioNen,
+      nenAnh: uniform(nenT.texture),
       raw: uniform(base.texture),
       nearGlow: uniform(halfY.texture),
       farGlow: uniform(wideY.texture),
     },
     `
  varying vec2 v; uniform sampler2D raw,nearGlow,farGlow;
- uniform vec2 screenSize,origin;uniform float radius,heat,gioNen;
-float h27(vec2 p){vec3 q=fract(p.xyx*vec3(.1031,.1030,.0973));q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
-float n27(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h27(i),h27(i+vec2(1.,0.)),f.x),mix(h27(i+vec2(0.,1.)),h27(i+1.),f.x),f.y);}
-vec3 nen27(vec2 uv,float asp,float t){
- const float hz=.235;float y=uv.y-hz,s=step(0.,y),d=max(0.,-y);
- float rip=(n27(vec2((uv.x-.5)*asp*(30.-60.*d),d*150.-t*.35))-.5)*(1.-s);
- float h=abs(y)+rip*(.004+.03*d);
- vec3 c=mix(vec3(.030,.250,.320),vec3(.010,.135,.215),smoothstep(0.,.26,h));
- c=mix(c,vec3(.006,.052,.112),smoothstep(.18,.80,h));
- float x=(uv.x-.5)*asp;
- c+=vec3(.10,.42,.46)*exp(-h*17.)*(.45+.55*exp(-x*x*2.2));
- c+=vec3(.95,.36,.20)*exp(-h*52.)*exp(-x*x*3.2)*.62;
- float may=n27(vec2(x*2.1-t*.010,h*13.))*.62+n27(vec2(x*5.+t*.012,h*31.))*.38;
- c+=vec3(.05,.17,.20)*smoothstep(.52,.86,may)*smoothstep(.02,.10,h)*(1.-smoothstep(.25,.60,h));
- vec2 g=vec2(uv.x*asp,uv.y)*44.,q=fract(g)-.5;float r=h27(floor(g));
- c+=vec3(.55,.95,1.)*exp(-dot(q,q)*170.)*step(.955,r)*(.35+.35*sin(t*(.6+r)+r*90.))*smoothstep(.18,.5,h)*s;
- if(s<.5){float z=.09/(d+.012);vec2 l=vec2(x*z*5.2,z*2.6+t*.05);vec2 e=abs(fract(l)-.5);vec2 w=vec2(z*5.2,z*z*30.)*.0011;
-  float k=max(1.-smoothstep(w.x,w.x*2.6,.5-e.x),(1.-smoothstep(w.y,w.y*2.6,.5-e.y))*.8);
-  c=c*(.66-.9*d)+vec3(.10,.55,.60)*k*.20*smoothstep(.0,.05,d)*(1.-smoothstep(.10,.235,d));}
- return max(c,0.);}
+ uniform vec2 screenSize,origin;uniform float radius,heat;uniform sampler2D nenAnh;
  void main(){
  vec2 p=(vec2(v.x,1.-v.y)*screenSize-origin)/radius;float r=length(p);
  vec4 k=texture2D(raw,v);
  vec3 glow=texture2D(nearGlow,v).rgb*.60+texture2D(farGlow,v).rgb*.95;
- vec3 bg=nen27(v,screenSize.x/screenSize.y,gioNen);
- bg*=1.-.55*exp(-2.2*max(0.,r-.85))*step(.235,v.y);
- bg+=vec3(.0,.07,.085)*exp(-1.7*abs(r-1.));
- bg=mix(bg,bg*vec3(1.7,.35,.3)+vec3(.03,0.,0.),heat*.6);
- if(v.y<.235){float d=.235-v.y;vec2 m=vec2(v.x+(n27(vec2(v.x*30.,d*160.-gioNen*.4))-.5)*(.004+.10*d),.47-v.y+d*.25);vec4 q=texture2D(raw,m);bg+=(q.rgb*.35+texture2D(nearGlow,m).rgb*.5)*exp(-d*7.)*.75;}
+ vec3 bg=texture2D(nenAnh,v).rgb;
+ bg*=1.-.38*exp(-2.4*max(0.,r-.8));
+ bg=mix(bg,bg*vec3(1.6,.4,.34),heat*.6);
+ float hat=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);bg+=(hat-.5)/200.;
  vec3 sang=1.-exp(-1.45*k.rgb);
  gl_FragColor=vec4(bg*(1.-k.a)+mix(sang,min(k.rgb,1.),k.a)+(1.-exp(-glow))*(1.-.55*k.a),1.);
  }`
@@ -331,6 +370,9 @@ vec3 nen27(vec2 uv,float asp,float t){
     soften(halfX, halfY, 0, 1);
     soften(halfY, wideX, 1.35, 0);
     soften(wideX, wideY, 0, 1.35);
+    quad.material = nenP;
+    renderer.setRenderTarget(nenT);
+    renderer.render(post, camera);
     quad.material = finish;
     renderer.setRenderTarget(null);
     renderer.render(post, camera);
@@ -348,6 +390,7 @@ vec3 nen27(vec2 uv,float asp,float t){
     renderer.setSize(W, H, false);
     for (const [buffer, divisor] of [
       [base, 1],
+      [nenT, [2.8, 2.2, 1.8][quality]],
       [halfX, 2],
       [halfY, 2],
       [wideX, 7],
@@ -367,7 +410,7 @@ vec3 nen27(vec2 uv,float asp,float t){
   resize();
   const specks = Array.from({ length: 480 }, () => [random() * tau, random(), random()]);
   function orbits() {
-    for (let i = 0; i < 5; i++) {
+    for (let i = 1; i < 2; i++) {
       const a = i < 3 ? 1.1 + 0.062 * i : 1.48 + (i - 3) * 0.16;
       const b = i < 3 ? a * 0.978 : i === 3 ? 0.43 : 0.73;
       const rot = [-0.14, 0.16, 0.04, -0.34, 0.28][i] + 0.07 * sin(time * 0.18 + i) + my * 0.055;
@@ -376,16 +419,16 @@ vec3 nen27(vec2 uv,float asp,float t){
       const start = (i % 2 ? -1 : 1) * time * (0.041 + i * 0.016) + i;
       const x = X + mx * R * 0.026 * i,
         y = Y + my * R * 0.026 * i;
-      arc(x, y, R * a, R * b, 0, tau, blue, i === 4 ? 0.23 : 0.43, rot, 200);
+      arc(x, y, R * a, R * b, 0, tau, blue, 0.16, rot, 200);
       for (let j = 0; j < 6; j++) {
         const angle = start + (j * tau) / 6;
         const len = 0.15 + 0.22 * sin(j * 3 + i) ** 2;
-        arc(x, y, R * a, R * b, angle, len, j % 3 ? ice : red, i === 4 ? 0.35 : 0.85, rot, 26);
+        arc(x, y, R * a, R * b, angle, len, j % 3 ? ice : red, 0.5, rot, 26);
         const dx = R * a * cos(angle),
           dy = R * b * sin(angle);
         const px = x + dx * cs - dy * sn,
           py = y + dy * cs + dx * sn;
-        if (i === 3 || j === 2) {
+        if (false) {
           dot(px, py, red, 1.4, R * 0.115);
           dot(px, py, white, 1.6, R * 0.032);
           line(px - R * 0.04, py, px + R * 0.04, py, red, 0.85);
@@ -400,10 +443,10 @@ vec3 nen27(vec2 uv,float asp,float t){
           const px = x + dx * cs - dy * sn,
             py = y + dy * cs + dx * sn;
           const l = R * (j % 10 === 0 ? 0.047 : j % 5 === 0 ? 0.026 : 0.012);
-          line(px, py, px + l * cos(t + rot), py + l * sin(t + rot), ice, j % 5 ? 0.48 : 1.15);
+          line(px, py, px + l * cos(t + rot), py + l * sin(t + rot), ice, j % 5 ? 0.22 : 0.6);
         }
     }
-    for (let i = 0; i < [120, 260, 480][quality]; i++) {
+    for (let i = 0; i < [40, 70, 110][quality]; i++) {
       const [angle, k, z] = specks[i],
         t = angle + time * (z + 0.15) * 0.092;
       const r = R * (0.72 + 2.1 * k * k);
@@ -550,6 +593,32 @@ vec3 nen27(vec2 uv,float asp,float t){
       }
     }
   }
+  // Mô hình khối của từng việc: [x, y, z, rộng, cao, sâu, màu, kiểu động, pha]. Màu 0 trắng, 1 đỏ, 2 kính xanh, 3 đèn ấm, 4 xám
+  const MH = {
+    nha: () => { const m = [[0, -.62, 0, 1.7, .08, 1.3, 4], [-.1, -.36, 0, 1.15, .44, .86, 2], [-.62, -.36, .1, .12, .44, 1, 0], [.05, -.1, .04, 1.5, .08, 1.12, 0], [.18, .18, 0, 1.12, .48, .9, 0], [.18, .18, .4, .8, .3, .14, 3], [-.5, .18, -.05, .3, .48, .7, 1], [.12, .46, 0, 1.36, .07, 1.04, 0], [.45, .56, -.15, .34, .16, .34, 4], [.62, -.36, .3, .06, .44, .06, 0], [.62, -.36, -.3, .06, .44, .06, 0]]; for (const [x, z] of [[-.7, .52], [.72, .54]]) m.push([x, -.5, z, .06, .2, .06, 4], [x, -.34, z, .2, .2, .2, 5]); for (let i = 0; i < 5; i++) m.push([-.32 + i * .17, -.36, .44, .02, .44, .03, 0]); return m; },
+    banve: () => { const m = [[0, -.3, 0, 1.75, .05, 1.35, 4], [.05, -.2, -.04, 1.68, .05, 1.28, 0], [0, -.1, 0, 1.6, .05, 1.2, 0]], w = (x, z, a, b, c = 2, h = .2) => m.push([x, -.07 + h / 2, z, a, h, b, c]); w(0, -.5, 1.4, .06); w(0, .5, 1.4, .06); w(-.68, 0, .06, 1.02); w(.68, 0, .06, 1.02); w(-.12, -.2, .06, .62); w(-.4, .1, .6, .06); w(.28, .06, .8, .06); w(.3, .3, .06, .44); m.push([.42, -.02, -.22, .46, .1, .46, 1, 2, 0]); return m; },
+    phieu: () => { const m = [[0, 0, 0, 1.1, 1.5, .1, 0], [0, .74, .04, .46, .14, .2, 1]]; for (let i = 0; i < 3; i++) m.push([-.36, .42 - i * .25, .08, .13, .13, .08, 2], [.1, .42 - i * .25, .07, .56, .07, .05, 4]); for (const [x, y] of [[-.26, -.42], [-.15, -.53], [-.04, -.42], [.07, -.31], [.18, -.2], [.29, -.09 - .02]]) m.push([x, y - .02, .1, .13, .13, .12, 1]); return m; },
+    song: () => { const m = [[0, -.72, 0, 1.7, .07, .5, 4]]; for (let i = -6; i <= 6; i++) m.push([i * .13, 0, 0, .09, 1.25 * (1 - Math.abs(i) / 9), .3, i % 4 ? 0 : 1, 1, i]); return m; },
+    dongho: () => { const m = [[0, 0, -.12, .16, .16, .1, 1]]; for (let i = 0; i < 12; i++) { const a = i * tau / 12, d = i % 3 ? .12 : .2; m.push([.78 * sin(a), .78 * cos(a), 0, d, d, .16, i ? 0 : 1]); } m.push([0, .2, 0, .08, .5, .08, 0, 3, 5.2], [0, .28, .06, .06, .7, .06, 0, 3, .9], [0, .3, .12, .035, .76, .04, 1, 4, 0]); return m; },
+    khac: () => { const m = []; for (let x = -1; x < 2; x++) for (let y = -1; y < 2; y++) for (let z = -1; z < 2; z++) if (Math.abs(x) + Math.abs(y) + Math.abs(z) !== 1) m.push([x * .42, y * .42, z * .42, .36, .36, .36, x === 1 && y === 1 && z === 1 ? 1 : 0, 2, x + y * 2 + z]); m.push([0, 0, 0, .3, .3, .3, 3]); return m; },
+  };
+  const VM = 420, vHop = new T.InstancedBufferGeometry(), vA = new Float32Array(VM * 3), vB = new Float32Array(VM * 3), vC = new Float32Array(VM * 4), UT = { ...U, dat: uniform(Array.from({ length: 12 }, () => new T.Vector4())), dat2: uniform(Array.from({ length: 12 }, () => new T.Vector4())), gio: uniform(0) };
+  vHop.index = hopGoc.index; vHop.setAttribute("position", hopGoc.attributes.position); vHop.setAttribute("normal", hopGoc.attributes.normal); vHop.setAttribute("tam", new T.InstancedBufferAttribute(vA, 3)); vHop.setAttribute("cot", new T.InstancedBufferAttribute(vB, 3)); vHop.setAttribute("khac", new T.InstancedBufferAttribute(vC, 4)); vHop.instanceCount = 0;
+  { const m = new T.Mesh(vHop, new T.ShaderMaterial({ uniforms: UT, depthTest: true, depthWrite: true, transparent: true, blending: T.NoBlending, vertexShader: `uniform vec2 screenSize;uniform vec4 dat[12],dat2[12];uniform float gio,voice;attribute vec3 tam,cot;attribute vec4 khac;varying vec4 mau;
+void main(){int i=int(khac.w+.5);vec4 d=dat[i],e=dat2[i];vec3 c=tam,z=cot;float k=khac.y;
+ if(k>.5&&k<1.5)z.y*=.22+.78*pow(.5+.5*sin(khac.z*1.7+gio*(e.y>.5?5.:1.3)),1.4)*(1.+voice*.5);
+ if(k>1.5&&k<2.5)c.y+=(.05+.05*sin(gio*1.4+khac.z))*(e.y>.5?1.:.35);
+ vec3 l=c+position*z,n=normal;
+ if(k>2.5){float a=k>3.5?-gio:-khac.z-gio*.01;mat2 r=mat2(cos(a),sin(a),-sin(a),cos(a));l.xy=r*l.xy;n.xy=r*n.xy;}
+ float a=e.x,b=e.z;l=vec3(cos(a)*l.x+sin(a)*l.z,l.y,-sin(a)*l.x+cos(a)*l.z);n=vec3(cos(a)*n.x+sin(a)*n.z,n.y,-sin(a)*n.x+cos(a)*n.z);
+ l=vec3(l.x,cos(b)*l.y-sin(b)*l.z,sin(b)*l.y+cos(b)*l.z);n=vec3(n.x,cos(b)*n.y-sin(b)*n.z,sin(b)*n.y+cos(b)*n.z);
+ vec2 px=d.xy+vec2(l.x,-l.y)*d.z*(1.+.12*l.z);
+ vec3 g=khac.x<.5?vec3(.95,.97,1.):khac.x<1.5?vec3(.93,.075,.035):khac.x<2.5?vec3(.10,.30,.46):khac.x<3.5?vec3(1.,.78,.45):khac.x<4.5?vec3(.52,.60,.70):vec3(.20,.52,.42);
+ float chinh=max(0.,dot(n,normalize(vec3(.45,.62,.64)))),am=max(0.,dot(n,normalize(vec3(-.75,-.12,.35))));
+ vec3 m=g*(vec3(.24,.30,.46)+vec3(.98,.95,.92)*chinh+vec3(.95,.46,.20)*am*.42);if(khac.x>2.5&&khac.x<3.5)m=g*1.05;
+ mau=vec4(m*mix(.62,1.,d.w),1.);gl_Position=d.w<.02?vec4(9.,9.,9.,1.):vec4((px/screenSize*2.-1.)*vec2(1.,-1.),-.96+float(i)*.002-l.z*.0009,1.);}`, fragmentShader: `varying vec4 mau;void main(){gl_FragColor=mau;}` })); m.frustumCulled = false; m.renderOrder = 3; scene.add(m); }
+  function dungVat() { let n = 0; tasks.forEach((t, i) => { const L = (MH[t.hinh] || MH.khac)().slice(); if (t.pct !== null) for (let j = 0; j < 10; j++) L.push([(j - 4.5) * .17, -1.02, .1, .13, .07, .13, j < t.pct / 10 - .01 ? 1 : 4]); for (const v of L) { if (n >= VM) return; vA.set(v.slice(0, 3), n * 3); vB.set(v.slice(3, 6), n * 3); vC.set([v[6], v[7] || 0, v[8] || 0, i], n * 4); n++; } }); vHop.instanceCount = n; for (const k of ["tam", "cot", "khac"]) vHop.attributes[k].needsUpdate = true; }
+  function datVat(i, t) { if (i > 11) return; const nam = t.hinh === "banve"; UT.dat.value[i].set(t.x, t.y, t.s * .92, t.alpha); UT.dat2.value[i].set((t.hinh === "khac" ? time * .5 : -.55 + .3 * sin(time * .45 + i * 1.7)), t.dang ? 1 : 0, nam ? .95 : t.hinh === "nha" ? .42 : .2, 0); UT.gio.value = time; }
   // Orbit layout and data streams. All picking uses the exact last projected frame.
   let tasks = [],
     angle = PI,
@@ -565,7 +634,7 @@ vec3 nen27(vec2 uv,float asp,float t){
       end = d - size * 0.94;
     if (end < start) return;
     const active = task.dang,
-      strands = active ? [6, 10, 15][quality] : 3;
+      strands = active ? 3 : 1;
     const w = R * 0.042;
     for (let j = 0; j < strands; j++) {
       let px, py;
@@ -579,10 +648,10 @@ vec3 nen27(vec2 uv,float asp,float t){
         const x = X + along * ux - uy * bend,
           y = Y + along * uy + ux * bend;
         if (particle) {
-          dot(x, y, j % 2 ? ice : red, g, 11);
+          dot(x, y, [1, 0.55, 0.3], g, 12);
           dot(x, y, white, g * 1.4, 3.6);
         } else {
-          if (t > 0) line(px, py, x, y, j % 4 ? ice : red, g * (active ? 0.32 : 0.22));
+          if (t > 0) line(px, py, x, y, j ? [1, 0.62, 0.42] : white, g * (active ? 0.3 : 0.16));
           px = x;
           py = y;
         }
@@ -611,7 +680,6 @@ vec3 nen27(vec2 uv,float asp,float t){
       (2.18 * Math.min(rx, ry)) / Math.max(n, 1)
     );
     const cy = Y;
-    arc(X, cy, rx, ry, 0, tau, ice, 0.135 * (1 - (window.MilGoc ? MilGoc.h : 0)), 0, 200);
     tasks.forEach((task, i) => {
       const target = angle + (i * tau) / n;
       if (instant || task.angle === undefined) task.angle = target;
@@ -635,29 +703,11 @@ vec3 nen27(vec2 uv,float asp,float t){
         pad,
         H - pad
       );
-      { const q = window.MilHut || 0; if (q) { task.x += (X - task.x) * q; task.y += (Y - task.y) * q; task.s *= 1 - 0.8 * q; task.alpha *= 1 - q; if (q > 0.98) { task.alpha = 0; return; } } }
+      { const q = window.MilHut || 0; if (q) { task.x += (X - task.x) * q; task.y += (Y - task.y) * q; task.s *= 1 - 0.8 * q; task.alpha *= 1 - q; if (q > 0.98) { task.alpha = 0; if (i < 12) UT.dat.value[i].w = 0; return; } } }
       if (!draw) return;
       const g = task.alpha * 1.28 * Math.max(1, Math.sqrt(dpr));
       stream(task, task.s, g);
-      hologram(task, task.s, g);
-      const r = task.s * 1.18;
-      arc(task.x, task.y, r, r * 0.982, -PI * 0.5, tau, blue, g * 0.29, 0, 96);
-      if (task.pct !== null) {
-        arc(
-          task.x,
-          task.y,
-          r,
-          r * 0.982,
-          -PI * 0.5,
-          (tau * task.pct) / 100,
-          task.dang ? red : ice,
-          g,
-          0,
-          84
-        );
-        const p = (tau * task.pct) / 100;
-        dot(task.x + r * sin(p), task.y - r * 0.982 * cos(p), task.dang ? red : ice, g * 1.4, 9);
-      }
+      datVat(i, task);
     });
   }
   // IDs may be strings or numbers. Percentages are shown by the outer arc.
@@ -678,6 +728,8 @@ vec3 nen27(vec2 uv,float asp,float t){
       };
     });
     tasks = next;
+    for (const v of UT.dat.value) v.w = 0;
+    dungVat();
     if (!seen.has(focusId)) focusId = null;
     layout(0, false, false);
   }
