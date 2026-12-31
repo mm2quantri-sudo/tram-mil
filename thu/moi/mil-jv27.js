@@ -1,4 +1,4 @@
-// Jarvis 2027: bản nâng cấp của Jarvis 2, có vỏ khối vuông (milimét vuông) quanh lõi, bầu trời trước bình minh, sàn bóng.
+// Jarvis 2027: dải lụa ánh sáng xoắn quanh tâm, mặt sóng sợi mảnh, nền chuyển sắc. Lấy cảm hứng từ Jarvis sống.
 // All coordinates exposed to callers are CSS pixels.
 (() => {
   "use strict";
@@ -77,63 +77,35 @@
   const colorShader = `varying vec3 tint;
 void main(){gl_FragColor=vec4(tint,1.0);}`;
 
-  // Three bundles of 240 continuous filaments. Angle and depth are deformed on GPU.
-  const fibers = new T.BufferGeometry(),
-    params = [],
-    indices = [];
   let seed = 7219;
-  function random() {
-    seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
-    return seed / 4294967296;
-  }
-  const steps = 152;
-  for (let strand = 0; strand < 240; strand++) {
-    const offset = random() * 2 - 1;
-    for (let band = 0; band < 3; band++) {
-      const base = params.length / 3;
-      for (let i = 0; i <= steps; i++) {
-        params.push((tau * i) / steps, offset, band + randomSeed(strand) * 0.96);
-        if (i) indices.push(base + i - 1, base + i);
-      }
-    }
-  }
-  function randomSeed(i) {
-    return (i * 0.61803398875) % 1;
-  }
-  fibers.setAttribute("position", new T.BufferAttribute(new Float32Array(params), 3));
-  fibers.setIndex(indices);
-  layer(
-    fibers,
-    `
-uniform vec2 screenSize,origin,tilt;
-uniform float radius,phase,voice,gain,heat,density;
-varying vec3 tint;
-void main(){
- float u=position.y, k=fract(position.z), b=floor(position.z)*2.0943951;
- float a=position.x;
- float twist=a+b+phase*.30+u*1.06+.18*sin(2.*a+phase*.53+u);
- float z=sin(twist);
- float ripples=.009*sin(4.*a+32.*k+phase)+.005*sin(7.*a+65.*k-phase);
- float rad=.674+(.287+.03*u)*cos(twist)+.057*u+.03*(k-.5)+ripples;
- rad+=voice*(.042*sin(9.*a+phase*6.+u)+.019*sin(17.*a-phase*4.));
- float theta=a+.61*z+.61*u+.09*sin(a*3.+phase*.45)+phase*.115;
- vec2 p=vec2(cos(theta),sin(theta))*rad;
- p.y*=.965;
- p+=vec2(.043,-.072)*z+tilt*z*.055;
- p*=1.+.067*z;
- vec2 pixel=origin+p*radius;
- gl_Position=vec4((pixel/screenSize*2.-1.)*vec2(1.,-1.),-.2*z,1.);
- vec3 blue=mix(vec3(.05,.52,.70),vec3(.62,1.,.97),smoothstep(.62,.98,rad));
- vec3 red=mix(vec3(1.,.10,.04),vec3(1.,.42,.20),smoothstep(.38,.57,rad));
- red+=vec3(.8,.28,.19)*pow(max(0.,-cos(twist)),10.);
- vec3 hue=mix(red,blue,smoothstep(.51,.69,rad+.07*z));
- hue=mix(hue,vec3(1.,.11,.035),heat*.83);
- float flash=pow(max(0.,cos(3.*a-phase*1.9+6.28*k)),18.);
- float intensity=(.066+.66*pow(k,8.)+.25*flash)*(1.+.49*z);
- tint=hue*intensity*gain*density*(.84+.16*cos(3.*theta-phase*.81));
-}`,
-    colorShader
-  );
+  function random() { seed = (Math.imul(1664525, seed) + 1013904223) >>> 0; return seed / 4294967296; }
+  function soi(so, buoc, kieu) { const g = new T.BufferGeometry(), a = new Float32Array(so * (buoc + 1) * 3), ix = new Uint32Array(so * buoc * 2); let n = 0, m = 0; for (let k = 0; k < so; k++) for (let i = 0; i <= buoc; i++) { const v = k * (buoc + 1) + i; a[n++] = (tau * i) / buoc; a[n++] = kieu ? k / (so - 1) : Math.floor(k / 3) / (so / 3 - 1); a[n++] = kieu ? random() : k % 3; if (i) { ix[m++] = v - 1; ix[m++] = v; } } g.setAttribute("position", new T.BufferAttribute(a, 3)); g.setIndex(new T.BufferAttribute(ix, 1)); return g; }
+  const MAU = `vec3 ngoc(float x){vec3 c=.5+.5*cos(6.2831853*(x+vec3(.02,.36,.60)));return mix(c,vec3(.86,.90,1.),.38);}`;
+  const fibers = soi(264, 220, 0);
+  layer(fibers, `uniform vec2 screenSize,origin,tilt;uniform float radius,phase,voice,gain,heat,density;varying vec3 tint;
+${MAU}
+void main(){float a=position.x,j=position.y,b=position.z,t=phase*.42,s=j-.5;
+ float xo=a*(b<.5?1.:b<1.5?2.:1.)+t*(b<.5?.9:-.7)+b*2.1+.55*sin(a*2.-t*.8+b)+s*.5;
+ float w=(b<.5?.74:b<1.5?.52:.40)*(.70+.30*sin(a*2.+t*.6+b*1.7))*(1.+voice*.35),R=b<.5?.80:b<1.5?.84:.66;
+ float song=.050*sin(a*3.+t*1.7+b*2.+j*2.2)+voice*(.060*sin(a*7.-phase*5.+j*4.)+.03*sin(a*13.+phase*7.));
+ float rr=R+w*s*cos(xo)+song,z=w*s*sin(xo)*1.25+.16*sin(a*2.+t+b*2.);
+ vec3 p=vec3(cos(a)*rr,sin(a)*rr,z);
+ float u=t*.16+b*2.0944,v=.62+.26*sin(t*.31+b*1.9);p=vec3(cos(u)*p.x-sin(u)*p.y,sin(u)*p.x+cos(u)*p.y,p.z);p=vec3(p.x,cos(v)*p.y-sin(v)*p.z,sin(v)*p.y+cos(v)*p.z);p=vec3(cos(-u*.7)*p.x-sin(-u*.7)*p.y,sin(-u*.7)*p.x+cos(-u*.7)*p.y,p.z);
+ p.xy+=tilt*p.z*.10;vec2 q=p.xy*(1.+.16*p.z)*1.10;
+ vec2 px=origin+q*radius;gl_Position=vec4((px/screenSize*2.-1.)*vec2(1.,-1.),0.,1.);
+ float mep=pow(abs(s)*2.,7.),chay=pow(max(0.,cos(a-phase*.9+b*2.+j*1.4)),14.),sau=.42+.58*smoothstep(-.7,.7,p.z);
+ vec3 c=ngoc(.10+j*.42+.16*sin(a+t*.7)+b*.23+p.z*.16);if(b>1.5)c=mix(c,vec3(1.,.20,.13),.72);c=mix(c,vec3(1.,.12,.05),heat*.85);
+ c=mix(c,vec3(1.),mep*.55+chay*.35);tint=c*(.052+.40*mep+.20*chay)*sau*gain*density;}`, colorShader);
+  // mặt sóng: các sợi mảnh trải ra quanh tâm, sóng lan từ lõi, các việc trôi trên đó
+  layer(soi(64, 260, 1), `uniform vec2 screenSize,origin,tilt;uniform float radius,phase,voice,gain,heat;varying vec3 tint;
+${MAU}
+void main(){float a=position.x,j=position.y,t=phase*.35,doc=step(screenSize.x,screenSize.y);float r=1.55+j*(doc>.5?2.6:3.4);
+ float h=(.17*sin(a*2.+t+j*5.)+.10*sin(a*3.-t*1.3+j*9.)+.05*sin(a*5.+t*1.9-j*14.))*(.5+j*1.3)+voice*.16*sin(j*22.-phase*6.);
+ vec2 q=vec2(cos(a)*r*(doc>.5?.80:1.),sin(a)*r*(doc>.5?.62:.40)-h*.62+.10*r*.4);float k=-.13;q=vec2(cos(k)*q.x-sin(k)*q.y,sin(k)*q.x+cos(k)*q.y);q+=tilt*.05*r;
+ vec2 px=origin+q*radius;gl_Position=vec4((px/screenSize*2.-1.)*vec2(1.,-1.),0.,1.);
+ float tr=.5+.5*sin(a),lan=pow(.5+.5*cos(j*7.-phase*.8),10.),anh=pow(.5+.5*cos(a*1.-t*.9+j*3.2),5.);
+ vec3 c=ngoc(.12+j*.55+.10*sin(a+t));c=mix(c,vec3(1.,.22,.14),step(.93,position.z)*.8);c=mix(c,vec3(1.,.12,.05),heat*.8);
+ tint=c*(.030+.230*anh+.16*lan*anh)*(.30+.70*tr)*(1.-smoothstep(.62,1.,j))*smoothstep(0.,.08,j)*gain;}`, colorShader);
 
   // One dynamic buffer for all projected line art, another for soft moving points.
   function batch(capacity, points) {
@@ -185,10 +157,10 @@ void main(){
   }
   const lines = batch(120000, false),
     dots = batch(6000, true);
-  const ice = [0.42, 0.95, 0.96],
+  const ice = [0.70, 0.76, 1.0],
     white = [0.79, 0.95, 1],
     red = [1, 0.085, 0.028],
-    blue = [0.1, 0.6, 0.78];
+    blue = [0.36, 0.30, 0.78];
   function line(x, y, x2, y2, c = ice, g = 1) {
     lines.put(x, y, c, g);
     lines.put(x2, y2, c, g);
@@ -246,31 +218,18 @@ void main(){
  }`
   );
   const gioNen = uniform(0), nenT = new T.WebGLRenderTarget(1, 1, { depthBuffer: false, stencilBuffer: false });
-  const nenP = pass({ ...U, gioNen }, `varying vec2 v;uniform vec2 screenSize,origin;uniform float radius,gioNen;
-float n27_h(vec2 p){vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
-float n27_n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(n27_h(i),n27_h(i+vec2(1.,0.)),f.x),mix(n27_h(i+vec2(0.,1.)),n27_h(i+1.),f.x),f.y);}
-float n27_f(vec2 p){return .53*n27_n(p)+.27*n27_n(p*2.07+7.)+.13*n27_n(p*4.3+3.)+.07*n27_n(p*8.9);}
-// Nhìn từ quỹ đạo: rìa Trái Đất, mặt trời đầu tiên của 2027 vừa ló, đèn thành phố bên dưới, vành quỹ đạo khổng lồ phía sau lõi
-vec3 nen27(vec2 uv,float asp,float t,vec2 loi,float bk){
- vec2 p=vec2((uv.x-.5)*asp,uv.y);float Rb=1.9,dinh=mix(.37,.32,smoothstep(.6,1.2,asp));vec2 q=p-vec2(.04*asp,dinh-Rb);float h=length(q)-Rb,goc=atan(q.x,q.y);
- float gs=-.20*min(asp,1.5)/1.0*.95,xa=abs(goc-gs)*Rb,am=exp(-xa*2.6),rat=exp(-xa*9.);
- vec3 c=mix(vec3(.010,.016,.040),vec3(.003,.005,.013),smoothstep(.3,1.,uv.y));
- float tv=n27_f(vec2(p.x*1.5+p.y*1.1,p.y*2.4-p.x*.7)*1.6+vec2(t*.004,2.));c+=vec3(.020,.060,.105)*smoothstep(.40,.85,tv)*1.2+vec3(.10,.018,.022)*smoothstep(.52,.9,n27_f(p*2.1+11.))*.7;
- // vành quỹ đạo: nghiêng, mảnh, có khớp nối và đèn
- {vec2 a=(uv-loi)*vec2(asp,1.);float k=-.30;a=mat2(cos(k),sin(k),-sin(k),cos(k))*a;vec2 ab=vec2(bk*3.35,bk*.86);vec2 e=a/ab;float l=length(e),d=(l-1.)*l/length(e/ab);float w=bk*.040*clamp(1.-.45*e.y,.5,1.5),g=atan(e.y,e.x),o=g*48./6.2831853+t*.10,m=1.-smoothstep(w*.80,w,abs(d));
-  float sau=smoothstep(-.25,.35,e.y),khop=smoothstep(.44,.48,abs(fract(o)-.5)),v=d/w;vec3 kl=mix(vec3(.05,.075,.115),vec3(.30,.40,.52),pow(max(0.,1.-abs(v-.35)),3.))*(.6+.4*n27_h(vec2(floor(o),3.)));kl=mix(kl,vec3(.012,.02,.035),khop);kl+=vec3(1.,.50,.22)*am*.10+vec3(.35,.95,1.)*step(.8,n27_h(vec2(floor(o*4.),9.)))*exp(-pow((v+.35)*7.,2.))*.9;
-  c=mix(c,kl*(.42+.58*(1.-sau)),m*(.95-.35*sau));c+=vec3(.05,.20,.28)*exp(-abs(d)/(w*2.2))*.16;}
- vec3 nenTroi=c;if(h>-.004){float y=max(h,0.);nenTroi+=vec3(.06,.30,.72)*exp(-y*13.)*(.42+.85*am)+vec3(.25,.75,1.)*exp(-y*62.)*(.42+.8*am)+vec3(1.,.50,.20)*exp(-y*24.)*am*.55+vec3(1.,.80,.55)*exp(-y*90.)*am*.9;}
- if(h<.004){float z=sqrt(max(0.,1.-pow(length(q)/Rb,2.)));vec2 g=vec2(goc*Rb*2.2,z*5.2)+vec2(0.,t*.006);float dat=smoothstep(.44,.56,n27_f(g*1.05+4.)),may1=smoothstep(.48,.82,n27_f(g*vec2(1.5,2.6)+vec2(t*.008,20.)));
-  c=mix(vec3(.006,.016,.036),vec3(.012,.017,.026),dat);float mang=pow(n27_n(g*5.),2.5),l=n27_n(g*42.)*n27_n(g*19.+5.);vec2 o=fract(g*vec2(17.,15.))-.5;float duong=exp(-abs(o.x)*20.)+exp(-abs(o.y)*20.);
-  c+=vec3(1.,.62,.26)*dat*(smoothstep(.30,.66,l)*1.25+duong*.10)*smoothstep(.10,.6,mang)*(1.-.75*may1)*smoothstep(.02,.22,z)*1.1;
-  c+=vec3(.045,.075,.12)*may1*(.6+1.6*am)+vec3(1.,.45,.18)*may1*am*exp(h*11.)*.35;
-  c+=vec3(.10,.44,.85)*exp(h*30.)*(.38+.6*am)+vec3(1.,.55,.25)*exp(h*20.)*am*.42;c*=.55+.45*smoothstep(0.,.2,uv.y);c=mix(c,nenTroi,smoothstep(-.0022,.0022,h));}else c=nenTroi;
- // mặt trời
- vec2 m=p-vec2(.04*asp+sin(gs)*Rb,dinh-Rb+cos(gs)*Rb+.004);float r=length(m*vec2(1.,1.35));c+=vec3(1.,.88,.68)*(.0007/(r*r+.0007))*1.25+vec3(1.,.55,.26)*exp(-r*12.)*.32+vec3(.9,.75,.6)*exp(-abs(m.y)*150.)*exp(-abs(m.x)*4.2)*.55;
- return c;}
-
-void main(){vec3 c=nen27(v,screenSize.x/screenSize.y,gioNen,vec2(origin.x/screenSize.x,1.-origin.y/screenSize.y),radius/screenSize.y);gl_FragColor=vec4(clamp(c,0.,1.),1.);}`);
+  const nenP = pass({ ...U, gioNen }, `varying vec2 v;uniform vec2 screenSize,origin;uniform float radius,gioNen,heat,voice;
+float dom(vec2 p,vec2 c,vec2 r){vec2 d=(p-c)/r;return exp(-dot(d,d));}
+void main(){float asp=screenSize.x/screenSize.y,t=gioNen*.10;vec2 p=vec2((v.x-.5)*asp,v.y),o=vec2((origin.x/screenSize.x-.5)*asp,1.-origin.y/screenSize.y),m=vec2(min(asp,1.2),1.);
+ p+=.05*vec2(sin(p.y*5.+t*3.),cos(p.x*4.-t*2.));float R=radius/screenSize.y;
+ vec3 c=mix(vec3(.010,.010,.022),vec3(.022,.016,.045),v.y);
+ c+=vec3(.150,.070,.340)*dom(p,o+vec2(-.42+.10*sin(t*2.),.16+.05*cos(t*3.))*m,vec2(.52,.34)*m)*.62;
+ c+=vec3(.020,.150,.300)*dom(p,o+vec2(.46+.08*cos(t*1.7),.02+.08*sin(t*2.3))*m,vec2(.48,.42)*m)*.58;
+ c+=vec3(.480,.110,.080)*dom(p,o+vec2(.10+.16*sin(t*1.3),-.46+.03*sin(t*4.))*m,vec2(.62,.17)*m)*.52;
+ c+=vec3(.100,.090,.200)*dom(p,o,vec2(R*2.4))*(.45+voice*.6);
+ c*=1.-.80*dom(p,o,vec2(R*.66));
+ c=mix(c,vec3(c.r*1.8+.02,c.g*.4,c.b*.4),heat*.6);
+ gl_FragColor=vec4(c*.80,1.);}`);
   const finish = pass(
     {
       ...U,
@@ -282,66 +241,12 @@ void main(){vec3 c=nen27(v,screenSize.x/screenSize.y,gioNen,vec2(origin.x/screen
     },
     `
  varying vec2 v; uniform sampler2D raw,nearGlow,farGlow;
- uniform vec2 screenSize,origin;uniform float radius,heat,gioNen,voice;uniform vec2 tilt;uniform sampler2D nenAnh;
-float ha(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
-vec3 moiTruong(vec3 r){vec3 c=mix(vec3(.020,.032,.060),vec3(.16,.23,.34),smoothstep(-.2,1.,r.y));
- c+=vec3(1.5,1.62,1.75)*smoothstep(.30,.42,r.y+.35*r.x)*(1.-smoothstep(.62,.78,r.y+.35*r.x))*smoothstep(-.75,.1,r.z+.45);
- c+=vec3(.35,.75,1.)*smoothstep(.55,.95,r.x-.25*r.y)*.8+vec3(1.5,.62,.24)*exp(-pow((r.y+.42)*4.2,2.))*smoothstep(.7,-.7,r.x);return c;}
-// thép giáp: d khoảng cách tới mép mảnh, n pháp tuyến, g màu gốc
-vec3 thep(vec3 n,float d,vec2 gr,vec3 g,float bong){float be=1.-smoothstep(.006,.040,d);n=normalize(n+vec3(-gr*be*.95,0.));vec3 r=reflect(vec3(0.,0.,-1.),n);float f=pow(1.-max(n.z,0.),4.);
- return g*(moiTruong(r)*bong+.10+.42*max(0.,dot(n,normalize(vec3(-.45,.62,.64)))))+moiTruong(r)*(.07+.55*f)+vec3(.55,.85,1.)*be*pow(max(0.,dot(n,normalize(vec3(-.4,.75,.5)))),6.)*.55;}
- void main(){
- vec2 p=(vec2(v.x,1.-v.y)*screenSize-origin)/radius;float r=length(p),px=1./radius,t=gioNen;
- const float RV=1.10;vec2 q=vec2(p.x,-p.y);
- // lõi năng lượng thu gọn vào trong khoang giáp
- vec2 u=v;if(r<RV){vec2 w=(p*1.27)*radius+origin;u=vec2(w.x/screenSize.x,1.-w.y/screenSize.y);}
- vec4 k=texture2D(raw,u);if(r<RV)k.a=0.;
- vec3 glow=texture2D(nearGlow,u).rgb*.60+texture2D(farGlow,u).rgb*.95;if(r>=RV)glow=texture2D(nearGlow,v).rgb*.55+texture2D(farGlow,v).rgb*.55;
- vec3 bg=texture2D(nenAnh,v).rgb;{vec2 e=gl_FragCoord.xy/screenSize.y*150.,i=floor(e);float h=ha(i);if(h>.988&&v.y>.40){vec2 o=(fract(e)-.5-(vec2(ha(i+3.),ha(i+9.))-.5)*.6);bg+=vec3(.7,.85,1.)*exp(-dot(o,o)*110.)*(h-.988)*75.*smoothstep(.40,.55,v.y)*(.65+.35*sin(t*(1.+h*2.)+h*900.));}}bg*=1.-.45*exp(-3.*max(0.,r-1.05));bg+=vec3(.02,.12,.17)*exp(-5.*max(0.,r-RV));
- bg=mix(bg,bg*vec3(1.7,.35,.3)+vec3(.03,0.,0.),heat*.6);
- vec3 nang=mix(vec3(.30,.93,1.),vec3(1.,.20,.10),heat);
- vec3 giap=vec3(0.),phat=vec3(0.);float ag=0.;
- if(r<RV){vec3 n=vec3(q/RV,0.);n.z=sqrt(max(0.,1.-dot(n.xy,n.xy)));
-  float ax=.20*sin(t*.31)+tilt.y*.30,ay=.26*sin(t*.23+1.)+tilt.x*.35;vec3 m=n;m=vec3(cos(ay)*m.x-sin(ay)*m.z,m.y,sin(ay)*m.x+cos(ay)*m.z);m=vec3(m.x,cos(ax)*m.y-sin(ax)*m.z,sin(ax)*m.y+cos(ax)*m.z);
-  float th=acos(clamp(m.z,-1.,1.)),ph=atan(m.y,m.x),b0=.70+.09*voice+.018*sin(t*1.3);
-  // 4 lớp giáp đồng tâm, xoay ngược nhau
-  float lo=b0,hi=b0+.17,N=12.,sp=.10,L=0.;if(th>hi){lo=hi;hi=1.17;N=7.;sp=-.055;L=1.;}if(th>1.17&&L>.5){lo=1.17;hi=1.47;N=10.;sp=.035;L=2.;}if(th>1.47){lo=1.47;hi=2.4;N=14.;sp=-.03;L=3.;}
-  float a=(ph+t*sp+L*.7)*N/6.2831853,id=floor(a),f=fract(a),st=sin(th),rong=6.2831853/N*st;
-  // mép xéo như mảnh giáp thật
-  float xeo=L==1.?(th-lo)/(hi-lo)*.16:L==2.?-(th-lo)/(hi-lo)*.12:0.;f=fract(a+xeo);id=floor(a+xeo);
-  float du=min(f,1.-f)*rong,dv=min(th-lo,hi-th),d=min(min(du,dv),(du+dv)*.74-.026),h=ha(vec2(id,L*7.+2.));
-  if(L==1.){float kh=max(abs(f-.5)*rong-.085,(lo+.055)-th);d=min(d,length(max(vec2(abs(f-.5)*rong-.085,th-lo-.055),0.))+min(max(abs(f-.5)*rong-.085,th-lo-.055),0.));}
-  float khe=L==0.?.007:.009,aa=max(fwidth(d),px*.7);if(aa>.05)aa=.05;float mk=smoothstep(khe-aa*.5,khe+aa,d);
-  vec2 gr=vec2(dFdx(d),dFdy(d));gr/=max(length(gr),1e-5);
-  float xung=pow(.5+.5*sin(ph*2.-t*1.1+L*2.1),6.);
-  if(th>b0){ag=1.;
-   vec3 g=L==0.?vec3(.13,.16,.21):L==1.?vec3(.74,.80,.88):L==2.?(h>.60?vec3(.70,.022,.018):vec3(.20,.24,.31)):vec3(.50,.55,.63);
-   float vach=0.;if(L==1.){float e=abs(d-.060);vach=1.-smoothstep(.002,.002+aa,e);g=mix(g,h>.72&&d>.060?vec3(.70,.028,.022):g,1.);}
-   if(L==2.)vach=(1.-smoothstep(.002,.002+aa,abs(d-.045)))*.8;
-   g*=.90+.16*ha(floor(vec2(ph*260.,th*7.+L)))*step(L,2.);
-   giap=thep(n,d-khe,gr,g,L==0.?.9:1.15);giap*=1.-.55*vach;
-   // đèn nhỏ trên mảnh
-   if(L==2.){float den=(1.-smoothstep(.010,.010+aa,length(vec2((f-.5)*rong,(th-hi)+.10)*vec2(.35,1.))))*step(h,.70);phat+=nang*den*(.7+.6*xung);}
-   if(L==0.){float r2=length(vec2((f-.5)*rong,th-lo-.085));phat+=mix(nang,vec3(1.,.16,.08),step(.75,h))*(1.-smoothstep(.014,.014+aa,r2))*(.55+.8*voice+.4*xung);}
-   vec3 kheS=nang*(L<.5?1.15:L<1.5?.85:.55)*(.55+.75*xung+voice);giap=mix(kheS*.9+vec3(.0,.02,.03),giap,mk);phat+=nang*exp(-max(0.,d-khe)*60.)*(.05+.20*xung+.2*voice)*(1.-.18*L);
-   giap*=mix(1.,.42,smoothstep(.80,1.,r/RV));giap+=mix(vec3(.10,.42,.60),vec3(1.05,.46,.18),smoothstep(.1,-.8,q.y-.35*q.x))*pow(r/RV,9.)*.55;
-   giap+=nang*exp(-(th-b0)*22.)*.30;
-  }else{float w=b0-th;ag=(1.-smoothstep(.045,.045+aa,w))*.96;giap=vec3(.05,.07,.10)+nang*exp(-abs(w-.045)*60.)*1.1+moiTruong(vec3(n.xy,.2))*.12;
-   glow+=nang*.10*exp(-w*9.);bg*=.16;bg+=vec3(.004,.03,.045);}
-  float ra=smoothstep(RV,RV-px*2.,r);ag*=ra;if(ra<1.)bg=mix(texture2D(nenAnh,v).rgb*.6,bg,ra);
- }
- // cánh giáp rời: 3 cung lớn trôi quanh thân
- float wg=0.;{float x=(r-1.265),g=atan(q.y,q.x)+t*.07;float a=g*3./6.2831853,f=abs(fract(a)-.5),lech=ha(vec2(floor(a),4.));float du=(.36-.05*lech-f)*6.2831853/3.*1.26,w=.040+.020*smoothstep(.30,.0,f),dv=w-abs(x),d=min(min(du,dv),(du+dv)*.72-.018);
-  float aa=px*1.2;wg=smoothstep(-aa,aa,d);if(d>-.03){vec2 gr=vec2(dFdx(d),dFdy(d));gr/=max(length(gr),1e-5);vec3 n=normalize(vec3(q/r*x*9.,1.));float do1=step(.30,f);
-   vec3 e=thep(n,max(d,0.),gr,mix(vec3(.40,.45,.53),vec3(.62,.022,.018),do1),.8);float ke=(1.-smoothstep(.003,.003+aa,abs(x+.004)))*step(f,.24);e=mix(e,nang*(.6+.8*pow(.5+.5*sin(g*3.-t*1.6),4.)),ke);
-   giap=mix(giap,e*(.75+.25*q.y),wg);ag=max(ag,wg);}}
- vec3 sang=1.-exp(-1.45*k.rgb);float ao=r<RV?ag:max(wg,0.);
- vec3 ngoai=r<RV?vec3(0.):vec3(0.);
- vec3 c=bg*(1.-k.a)+mix(sang,min(k.rgb,1.),k.a)+(1.-exp(-glow))*(1.-.55*k.a);
- giap=giap*1.12/(1.+.30*giap);c=mix(c,giap+(1.-exp(-glow))*.10,ao);c+=phat*(r<RV?1.:0.);
- float hat=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);c+=(hat-.5)/170.;
+ uniform vec2 screenSize,origin;uniform float radius;uniform sampler2D nenAnh;
+void main(){vec3 k=texture2D(raw,v).rgb,glow=texture2D(nearGlow,v).rgb*.55+texture2D(farGlow,v).rgb*.80;
+ vec3 c=texture2D(nenAnh,v).rgb+(1.-exp(-1.5*k))+(1.-exp(-glow));
+ float hat=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);c+=(hat-.5)/90.;
  gl_FragColor=vec4(c,1.);
- }`
+}`
   );
   function soften(src, dst, x, y) {
     blur.uniforms.src.value = src.texture;
@@ -392,8 +297,7 @@ vec3 thep(vec3 n,float d,vec2 gr,vec3 g,float bong){float be=1.-smoothstep(.006,
     }
     U.screenSize.value.set(W, H);
     const count = [92, 160, 240][quality];
-    fibers.setDrawRange(0, count * steps * 6);
-    U.density.value = clamp(((240 / count) * Math.min(W * 0.205, H * 0.29) * dpr) / 310, 0.44, 2.2);
+    U.density.value = clamp(0.35 + 0.65 * dpr, 1, 1.6);
   }
   addEventListener("resize", resize);
   resize();
@@ -435,7 +339,7 @@ vec3 thep(vec3 n,float d,vec2 gr,vec3 g,float bong){float be=1.-smoothstep(.006,
           line(px, py, px + l * cos(t + rot), py + l * sin(t + rot), ice, j % 5 ? 0.48 : 1.15);
         }
     }
-    for (let i = 0; i < [30, 60, 90][quality]; i++) {
+    for (let i = 0; i < [24, 40, 60][quality]; i++) {
       const [angle, k, z] = specks[i],
         t = angle + time * (z + 0.15) * 0.092;
       const r = R * (0.72 + 2.1 * k * k);
@@ -605,7 +509,7 @@ void main(){float r=length(p),a=1.3/co,g=atan(p.x,p.y);if(r>1.25)discard;
       d = Math.hypot(dx, dy) || 1;
     const ux = dx / d,
       uy = dy / d,
-      start = R * 1.33,
+      start = R * 1.05,
       end = d - size * 0.94;
     if (end < start) return;
     const active = task.dang,
@@ -682,8 +586,7 @@ void main(){float r=length(p),a=1.3/co,g=atan(p.x,p.y);if(r>1.25)discard;
       if (!draw) return;
       const g = task.alpha * 1.28 * Math.max(1, Math.sqrt(dpr));
       stream(task, task.s, g);
-      hologram(task, task.s * 0.66, g * 1.25);
-      datVat(i, task);
+      hologram(task, task.s * 0.92, g * 0.92);
       const r = task.s * 1.18;
       arc(task.x, task.y, r, r * 0.982, -PI * 0.5, tau, blue, g * 0.29, 0, 96);
       if (task.pct !== null) {
