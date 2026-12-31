@@ -4,7 +4,7 @@
   const DICH = Date.parse('2027-01-01T00:00:00+07:00'), con = () => (DICH - Date.now() - (window.GT_LECH || 0) - (window.GT_GIO || 0)) / 1000, NHO = 'mil-27', B = document.body;
   window.GT_LECH = window.GT_GIO = 0;
   // máy chạy sai giờ thì chỉnh theo giờ mạng, để mọi máy nổ cùng lúc
-  if (con() > 0 && con() < 12 * 3600) { const do1 = () => { const t0 = Date.now(); fetch('manifest.webmanifest?t=' + t0, { method: 'HEAD', cache: 'no-store' }).then((r) => { const l = Date.parse(r.headers.get('date')) + 500 - (t0 + Date.now()) / 2; if (Math.abs(l) > 1500 && Math.abs(l) < 864e5 && !moc) window.GT_GIO = l; }).catch(() => { }); }; setTimeout(do1, 1500); setInterval(() => { if (con() > 90 && con() < 3600) do1(); }, 600000); }
+  if (!window.GT_THU && con() > 0 && con() < 12 * 3600) { const do1 = () => { const t0 = Date.now(); fetch('manifest.webmanifest?t=' + t0, { method: 'HEAD', cache: 'no-store' }).then((r) => { const l = Date.parse(r.headers.get('date')) + 500 - (t0 + Date.now()) / 2; if (Math.abs(l) > 1500 && Math.abs(l) < 864e5 && !moc) window.GT_GIO = l; }).catch(() => { }); }; setTimeout(do1, 1500); setInterval(() => { if (con() > 90 && con() < 3600) do1(); }, 600000); }
   const nho = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { return null; } };
   // qua năm mới: máy đang để Jarvis thì lên Jarvis 2027, mỗi máy một lần (sau đó ai muốn đổi lại thì đổi)
   const len27 = () => { if (nho(NHO)) return; const k = nho('mil-kieu'); nho(NHO, '1'); if (!k || k === 'jarvis2' || k === 'nam2027') try { MilApp.doi('jarvis27'); } catch (e) { } };
@@ -16,7 +16,9 @@
 #gtbang{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 112px);transform:translateX(-50%);z-index:901;width:min(340px,calc(100vw - 32px));padding:16px;max-height:calc(100dvh - 210px);overflow:auto;box-sizing:border-box;border-radius:14px;border:1px solid rgba(150,220,235,.35);background:#04202E;color:#EAFBFB;font:400 16px/1.45 Saira,sans-serif}#gtbang p{margin:0 0 12px}#gtbang button{display:block;width:100%;min-height:46px;margin-top:8px;border-radius:10px;border:1px solid rgba(150,220,235,.4);background:transparent;color:inherit;font:500 16px/1 Saira,sans-serif;cursor:pointer}#gtbang button:first-of-type{background:#C8140A;border-color:#FF6A58;color:#fff}
 #gtchao{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 176px);z-index:5;text-align:center;padding:0 20px;color:#fff;font:500 clamp(24px,6.4vw,44px)/1.2 Saira,sans-serif;text-wrap:balance;text-shadow:0 2px 18px rgba(0,20,30,.95),0 0 4px rgba(0,20,30,.8);opacity:0;transition:opacity .9s;pointer-events:none}body[data-gtc] .tv{opacity:0!important}
 #gtchao small{display:block;margin-top:6px;font-size:.55em;color:#BFF3F2}`; document.head.append(css);
-  addEventListener('pointerdown', () => { if (con() > 5 * 3600 && !tap) return; try { window.GT_AC = window.GT_AC || new (window.AudioContext || window.webkitAudioContext)(); GT_AC.resume(); } catch (e) { } }, true);
+  // iPad chỉ mở loa ở lúc nhấc tay (pointerup, touchend, click), không phải lúc chạm xuống: nghe đủ các mốc
+  const moLoa = () => { if (con() > 5 * 3600 && !tap && !window.GT_THU) return; try { window.GT_AC = window.GT_AC || new (window.AudioContext || window.webkitAudioContext)(); if (GT_AC.state !== 'running') GT_AC.resume().catch(() => { }); } catch (e) { } };
+  for (const k of ['pointerdown', 'pointerup', 'touchend', 'click']) addEventListener(k, moLoa, true);
   const goi = () => !!(window.MilGoi && MilGoi.nhinCuoc && MilGoi.nhinCuoc());
 
   // ---- lời dặn và hàm cho Mil trong cuộc nói chuyện đêm giao thừa
@@ -29,7 +31,7 @@
   const cap = () => { if (!phep && !moc && con() > 0) phep = performance.now(); };
 
   // ---- khung hoạt cảnh nạp sẵn, đứng yên chờ
-  const nap = (lai) => { if (khung) return; khung = document.createElement('iframe'); khung.src = 'thu/gt/index.html?v=e1' + (lai ? '#lai' : ''); khung.title = 'Giao thừa 2027'; khung.allow = 'autoplay; vibrate'; khung.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99999;opacity:0;pointer-events:none;color-scheme:normal'; document.body.append(khung);
+  const nap = (lai) => { if (khung) return; khung = document.createElement('iframe'); khung.src = 'thu/gt/index.html?v=e3' + (lai ? '#lai' : ''); khung.title = 'Giao thừa 2027'; khung.allow = 'autoplay; vibrate'; khung.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99999;opacity:0;pointer-events:none;color-scheme:normal'; document.body.append(khung);
     // Jarvis 2027 nạp sẵn ở phía sau, tới lúc là hiện ngay
     if (!(window.MilKieu && MilKieu.jv27) && !nap.jv) { nap.jv = 1; const t = (u, f) => { const s = document.createElement('script'); s.src = u; s.onload = f; document.head.append(s); }, j = () => t('thu/moi/mil-jv27.js?v=c1', () => { if (B.dataset.m !== 'jarvis27') { MilKieu.jv27.canvas.style.display = 'none'; setTimeout(() => { if (B.dataset.m !== 'jarvis27') MilKieu.jv27.pause(true); }, 1500); } }); if (window.THREE) j(); else t('three.min.js', j); } };
   const boNap = () => { if (khung && !moc) { khung.remove(); khung = null; } };
