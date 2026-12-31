@@ -29,7 +29,7 @@
   const cap = () => { if (!phep && !moc && con() > 0) phep = performance.now(); };
 
   // ---- khung hoạt cảnh nạp sẵn, đứng yên chờ
-  const nap = (lai) => { if (khung) return; khung = document.createElement('iframe'); khung.src = 'thu/gt/index.html' + (lai ? '#lai' : ''); khung.title = 'Giao thừa 2027'; khung.allow = 'autoplay; vibrate'; khung.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99999;opacity:0;pointer-events:none;color-scheme:normal'; document.body.append(khung);
+  const nap = (lai) => { if (khung) return; khung = document.createElement('iframe'); khung.src = 'thu/gt/index.html?v=e1' + (lai ? '#lai' : ''); khung.title = 'Giao thừa 2027'; khung.allow = 'autoplay; vibrate'; khung.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99999;opacity:0;pointer-events:none;color-scheme:normal'; document.body.append(khung);
     // Jarvis 2027 nạp sẵn ở phía sau, tới lúc là hiện ngay
     if (!(window.MilKieu && MilKieu.jv27) && !nap.jv) { nap.jv = 1; const t = (u, f) => { const s = document.createElement('script'); s.src = u; s.onload = f; document.head.append(s); }, j = () => t('thu/moi/mil-jv27.js?v=c1', () => { if (B.dataset.m !== 'jarvis27') { MilKieu.jv27.canvas.style.display = 'none'; setTimeout(() => { if (B.dataset.m !== 'jarvis27') MilKieu.jv27.pause(true); }, 1500); } }); if (window.THREE) j(); else t('three.min.js', j); } };
   const boNap = () => { if (khung && !moc) { khung.remove(); khung = null; } };
