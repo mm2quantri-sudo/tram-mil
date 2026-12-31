@@ -303,7 +303,7 @@ const NHAC={dem:'dem.mp3?v=6',no:'no.mp3?v=6',bai:'bai.mp3?v=6',chuyen:'chuyen.m
 // iPad khóa đường tiếng nửa giây khi Trạm tắt mic: canh liên tục, bị khóa thì mở lại, chạy được là phát tiếp đúng chỗ. Kẹt quá 1 giây thì mượn loa mà Mil đang nói
 let ketTu=0,chayRoi=false,muon=false;setInterval(()=>{if(!ac||!tieng||document.hidden)return;const n=performance.now();if(ac.state==='running'){ketTu=0;if(!chayRoi){chayRoi=true;am.khop(con)}return}chayRoi=false;ketTu=ketTu||n;try{const r=ac.resume();r&&r.catch(()=>{})}catch(e){}
   if(n-ketTu>1000&&!muon&&CHA&&CHA.GT_LOA){const l=CHA.GT_LOA();if(l&&l!==ac&&l.state==='running'){muon=true;am.dung();ac=l;am=nhacNamMoi(ac,ac.destination,NHAC,{CH,NO});am.khop(con);chayRoi=true;ketTu=0}}},150);
-function batTieng(b){if(b&&!ac){ac=CHA&&CHA.GT_AC||new(window.AudioContext||webkitAudioContext)();am=nhacNamMoi(ac,ac.destination,NHAC,{CH,NO})}if(ac&&b)try{const r=ac.resume();r&&r.catch(()=>{})}catch(e){}tieng=b;if(b){chayRoi=ac.state==='running';am.khop(con)}else am.dung();$('#bl').textContent=b?'Tắt tiếng':'Bật tiếng';$('#bl').setAttribute('aria-pressed',b)}
+function batTieng(b){if(b&&!ac){ac=CHA&&(CHA.GT_AC||CHA.GT_LOA&&CHA.GT_LOA())||new(window.AudioContext||webkitAudioContext)();am=nhacNamMoi(ac,ac.destination,NHAC,{CH,NO})}if(ac&&b)try{const r=ac.resume();r&&r.catch(()=>{})}catch(e){}tieng=b;if(b){chayRoi=ac.state==='running';am.khop(con)}else am.dung();$('#bl').textContent=b?'Tắt tiếng':'Bật tiếng';$('#bl').setAttribute('aria-pressed',b)}
 
 // ---- dòng thời gian
 let giayCu=null,pha='',tr=performance.now(),Bcu=-1,phaoKe=0,cham=0;
