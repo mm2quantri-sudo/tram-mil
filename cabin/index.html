@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Mil Cabin | Trạm Mil</title><link rel="icon" href="../logo.svg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="cabin.css?v=3"></head>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="cabin.css?v=4"></head>
 <body data-kieu="thuong" data-dich="0">
 <header>
  <h1><img src="../logo.svg" alt="Milimet Vuông" width="56" height="40"> Mil Cabin</h1>
@@ -14,12 +14,13 @@
  <button id="toi" type="button" aria-pressed="false">Nghe tôi</button>
  <span class="muc" aria-hidden="true"><i id="mt"></i></span>
  <span class="day"></span><button id="kb" type="button">Hồ sơ khách</button><button id="gtm" type="button">Giấy tờ</button><button id="moi" type="button">Buổi mới</button><a href="../">Về Trạm</a>
+ <div id="nguoi" role="group" aria-label="Người nói"><b>Ai nói</b><span id="ngds"></span><form id="ngf"><input id="ngo" type="text" maxlength="120" autocomplete="off" placeholder="Thêm tên, Enter" aria-label="Thêm tên người trong họp"></form><button type="button" id="ngsua" hidden>Sửa tên</button><span id="ngn"></span><span id="pdt" hidden></span><span class="day"></span><label class="ct"><input type="checkbox" id="gopm"> Gộp lời liền nhau của một người</label></div>
  <p id="bao" role="alert"></p>
 </section>
 <main>
  <section id="loi" aria-label="Lời thoại" tabindex="0">
   <div id="dau">
-   <ol><li>Vào Meet hoặc Zoom bằng Chrome trên máy này, đeo tai nghe.</li><li>Bấm <b>Nghe cuộc họp</b>, chọn thẻ đang họp, bật <b>Chia sẻ cả âm thanh của thẻ</b>. Bấm thêm <b>Nghe tôi</b> để ghi cả lời mình nói.</li><li>Cần gì thì bôi đen đoạn lời thoại, bấm chuột phải, hoặc kéo câu đó thả vào ô hỏi bên dưới.</li></ol>
+   <ol><li>Vào Meet hoặc Zoom bằng Chrome trên máy này, đeo tai nghe.</li><li>Bấm <b>Nghe cuộc họp</b>, chọn thẻ đang họp, bật <b>Chia sẻ cả âm thanh của thẻ</b>. Bấm thêm <b>Nghe tôi</b> để ghi cả lời mình nói.</li><li>Cần gì thì bôi đen đoạn lời thoại, bấm chuột phải, hoặc kéo câu đó thả vào ô hỏi bên dưới.</li><li>Muốn biết ai nói: thêm tên ở hàng <b>Ai nói</b>, rồi kéo tên thả vào dòng. Dòng dính lời hai người thì bấm vào chữ đầu của người sau, nhấn Enter để tách.</li></ol>
    <p>Khách không nghe, không thấy gì từ màn này. Lời thoại chỉ lưu trên máy này.</p>
    <div class="xin dm"><p>Nên báo khách một câu trước khi bật:</p><p lang="en" id="cx">I'm using an AI assistant for translation and notes. Is that okay with you?</p><button type="button" data-chep="cx">Chép câu này</button></div>
   </div>
@@ -38,9 +39,10 @@
   <div class="hang"><label class="o"><input id="o" type="text" autocomplete="off" aria-label="Hỏi Mil" placeholder="Hỏi Mil về buổi họp này"></label><button type="submit" class="chinh">Hỏi</button><button type="button" id="noi" class="dm">Câu để nói</button><button type="button" id="vua">Vừa rồi?</button></div>
  </form>
 </footer>
-<div id="bar" role="menu" hidden><button type="button" data-l="goiy" class="cn chinh">Gợi ý trả lời</button><button type="button" data-l="hoi">Hỏi Mil về đoạn này</button><button type="button" data-l="ro">Hỏi cho rõ</button><button type="button" data-l="tom">Tóm đoạn này</button><button type="button" data-l="dd" id="bdd">Đánh dấu</button><button type="button" data-l="nb" id="bnb">Là nội bộ</button><button type="button" data-l="chep">Chép</button></div>
+<button type="button" id="tach" hidden></button>
+<div id="bar" role="menu" hidden><div id="barng" hidden></div><button type="button" data-l="goiy" class="cn chinh">Gợi ý trả lời</button><button type="button" data-l="hoi">Hỏi Mil về đoạn này</button><button type="button" data-l="ro">Hỏi cho rõ</button><button type="button" data-l="tom">Tóm đoạn này</button><button type="button" data-l="dd" id="bdd">Đánh dấu</button><button type="button" data-l="nb" id="bnb">Là nội bộ</button><button type="button" data-l="noi" id="bno">Nối vào dòng trên</button><button type="button" data-l="boten" id="bbt">Bỏ tên</button><button type="button" data-l="chep">Chép</button></div>
 <dialog id="gt"><h2>Giấy tờ sau họp</h2><div id="gtab" role="tablist"></div><textarea id="gtn" aria-label="Nội dung giấy tờ" rows="18"></textarea><p class="mo">Sửa trực tiếp ở trên rồi chép hoặc tải. Tin gửi khách chỉ để chép, Mil không tự gửi.</p><div class="hang"><button type="button" id="gtc" class="chinh">Chép</button><button type="button" id="gtw">Tải Word</button><button type="button" id="gtl">Tải lời thoại</button><button type="button" disabled title="Chưa nối với ERP">Lưu nháp lên ERP (chưa nối)</button><span class="day"></span><button type="button" id="gtd">Đóng</button></div></dialog>
 <dialog id="hk"><h2>Hồ sơ khách</h2><p class="mo">Mil đọc phần này để hiểu chuyện khi trả lời và gợi ý. Chỉ lưu trên máy này.</p><textarea id="ko" rows="14" aria-label="Hồ sơ khách" placeholder="Dán thông tin về khách, việc đã chốt, việc cần bàn hôm nay"></textarea><div class="hang"><button type="button" id="kl" class="chinh">Lưu</button><button type="button" id="kx">Xóa</button></div></dialog>
 <div id="khoa" hidden><form><h2>Dán khóa Trạm Mil</h2><label>Dán nguyên đường link Trạm Mil hoặc riêng khóa<input type="text" autocomplete="off"></label><p role="status"></p><div class="hang"><button type="submit" class="chinh">Mở</button><button type="button">Để sau</button></div></form></div>
-<script src="../so.js"></script><script src="cabin.js?v=4"></script>
+<script src="../so.js"></script><script src="cabin.js?v=5"></script>
 </body></html>
