@@ -14,7 +14,7 @@
  <button id="toi" type="button" aria-pressed="false">Nghe tôi</button>
  <span class="muc" aria-hidden="true"><i id="mt"></i></span>
  <span class="day"></span><button id="kb" type="button">Hồ sơ khách</button><button id="gtm" type="button">Giấy tờ</button><button id="moi" type="button">Buổi mới</button><a href="../">Về Trạm</a>
- <div id="nguoi" role="group" aria-label="Người nói"><b>Ai nói</b><span id="ngds"></span><form id="ngf"><input id="ngo" type="text" maxlength="120" autocomplete="off" placeholder="Thêm tên, Enter" aria-label="Thêm tên người trong họp"></form><button type="button" id="ngsua" hidden>Sửa tên</button><span id="ngn"></span><span id="pdt" hidden></span><span class="day"></span><label class="ct"><input type="checkbox" id="gopm"> Gộp lời liền nhau của một người</label></div>
+ <div id="nguoi" role="group" aria-label="Người nói"><b>Ai nói</b><span id="ngds"></span><form id="ngf"><input id="ngo" type="text" maxlength="120" autocomplete="off" placeholder="Thêm tên, Enter" aria-label="Thêm tên người trong họp"></form><button type="button" id="ngsua" hidden>Sửa tên</button><span id="ngn"></span><span id="pdt" hidden></span><button type="button" id="caiten" title="Tiện ích Chrome đọc tên người nói trong phụ đề Meet, cài một lần" hidden>Cài để tự hiện tên</button><span class="day"></span><label class="ct"><input type="checkbox" id="gopm"> Gộp lời liền nhau của một người</label></div>
  <p id="bao" role="alert"></p>
 </section>
 <main>
@@ -44,5 +44,5 @@
 <dialog id="gt"><h2>Giấy tờ sau họp</h2><div id="gtab" role="tablist"></div><textarea id="gtn" aria-label="Nội dung giấy tờ" rows="18"></textarea><p class="mo">Sửa trực tiếp ở trên rồi chép hoặc tải. Tin gửi khách chỉ để chép, Mil không tự gửi.</p><div class="hang"><button type="button" id="gtc" class="chinh">Chép</button><button type="button" id="gtw">Tải Word</button><button type="button" id="gtl">Tải lời thoại</button><button type="button" disabled title="Chưa nối với ERP">Lưu nháp lên ERP (chưa nối)</button><span class="day"></span><button type="button" id="gtd">Đóng</button></div></dialog>
 <dialog id="hk"><h2>Hồ sơ khách</h2><p class="mo">Mil đọc phần này để hiểu chuyện khi trả lời và gợi ý. Chỉ lưu trên máy này.</p><textarea id="ko" rows="14" aria-label="Hồ sơ khách" placeholder="Dán thông tin về khách, việc đã chốt, việc cần bàn hôm nay"></textarea><div class="hang"><button type="button" id="kl" class="chinh">Lưu</button><button type="button" id="kx">Xóa</button></div></dialog>
 <div id="khoa" hidden><form><h2>Dán khóa Trạm Mil</h2><label>Dán nguyên đường link Trạm Mil hoặc riêng khóa<input type="text" autocomplete="off"></label><p role="status"></p><div class="hang"><button type="submit" class="chinh">Mở</button><button type="button">Để sau</button></div></form></div>
-<script src="../so.js"></script><script src="cabin.js?v=5"></script>
+<script src="../so.js"></script><script src="cabin.js?v=7"></script>
 </body></html>
