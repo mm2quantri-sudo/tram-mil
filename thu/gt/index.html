@@ -74,7 +74,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <p id="loi" hidden>Máy này không mở được phần hình 3D.</p>
 <script src="../../three.min.js"></script>
 <script src="../../moi/mil-core.js?v=29j"></script>
-<script>{let c=0;try{c=parent!==window&&parent.GT_DONG}catch(e){}if(c)MilKieu.jv27={pause(){},canvas:document.createElement("i"),setTasks(){},setMode(){},setLevel(){},setArea(){},getCore:()=>({x:innerWidth/2,y:innerHeight/2,r:80}),getPositions:()=>[]};else document.write('<script src="../moi/mil-jv27.js?v=b3"><\/script>')}</script>
+<script>{let c=0;try{c=parent!==window&&parent.GT_DONG}catch(e){}if(c)MilKieu.jv27={pause(){},canvas:document.createElement("i"),setTasks(){},setMode(){},setLevel(){},setArea(){},getCore:()=>({x:innerWidth/2,y:innerHeight/2,r:80}),getPositions:()=>[]};else document.write('<script src="../moi/mil-jv27.js?v=c1"><\/script>')}</script>
 <script id="glsl" type="x-shader/x-fragment">precision highp float;
 uniform vec2 uR;uniform vec2 uC;uniform float uT;uniform float uJ;uniform float uS;uniform float uB;uniform float uK;uniform float uM;
 const float TAU=6.28318530718;
@@ -190,18 +190,18 @@ function nhacNamMoi(C,out,N,MOC){
       if(L>10){const q=phat(buf.nen,t,0,0,1);q.g.gain.setTargetAtTime(.75,t,1.2);if(L<3600)q.g.gain.setTargetAtTime(0,t+L-11,.8)}
       if(L<3600&&L>-2.2)phat(buf.dem,t,10-L+.03,.95);
       if(L<3600&&B<5)phat(buf.no,t,B+.03,.8);
-      if(L<3600&&B<CH){const q=phat(buf.bai,t,B<0?B+.03:moc+B+.03,.95);if(q&&B<0){try{q.s.stop()}catch(e){}song=song.filter(x=>x!==q);const s=C.createBufferSource(),g=C.createGain();s.buffer=buf.bai;s.connect(g);g.connect(nen0);s.start(t-B-.03,moc);const k={s,g};song.push(k);tatDan(k,t-B+CH)}else if(q)tatDan(q,t+CH-B)}
+      if(L<3600&&B<CH){const q=phat(buf.bai,t,B<0?B+.03:moc+B+.03,.8);if(q&&B<0){try{q.s.stop()}catch(e){}song=song.filter(x=>x!==q);const s=C.createBufferSource(),g=C.createGain();s.buffer=buf.bai;s.connect(g);g.connect(nen0);s.start(t-B-.03,moc);const k={s,g};song.push(k);tatDan(k,t-B+CH)}else if(q)tatDan(q,t+CH-B)}
       if(L<3600&&B<CH+9.5)phat(buf.chuyen,t,B-CH+.03,.9)})},
     tich(n){if(n>10&&buf.nen){const t=C.currentTime,o=C.createOscillator(),g=C.createGain();o.frequency.value=n%10?1900:2500;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.0001,t+.035);o.connect(g);g.connect(G);o.start(t);o.stop(t+.05)}},
     phao(x,v){if(!buf.phao)return;const p=C.createStereoPanner?C.createStereoPanner():C.createGain(),s=C.createBufferSource(),g=C.createGain();if(p.pan)p.pan.value=Math.max(-.8,Math.min(.8,x));s.buffer=buf.phao;s.playbackRate.value=.85+Math.random()*.4;g.gain.value=v||.34;s.connect(g);g.connect(p);p.connect(G);s.start(C.currentTime+.75)},
     dung(){lan++;tat(.15)}};
-  function tatDan(q,luc){const g=q.g.gain;g.setValueAtTime(.95,luc-.3);g.linearRampToValueAtTime(.0001,luc+2.2);try{q.s.stop(luc+2.4)}catch(e){}}
+  function tatDan(q,luc){const g=q.g.gain;g.setValueAtTime(.8,luc-.3);g.linearRampToValueAtTime(.0001,luc+2.2);try{q.s.stop(luc+2.4)}catch(e){}}
 }
 </script>
 <script>
 {
 const CHA=(()=>{try{return parent!==window&&parent.GT_DONG?parent:null}catch(e){return null}})();const $=s=>document.querySelector(s),kep=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),muot=(a,b,x)=>{x=kep((x-a)/(b-a));return x*x*(3-2*x)},tron=(a,b,t)=>a+(b-a)*t;
-const DICH=Date.parse('2027-01-01T00:00:00+07:00'),NUOT=2.2,IM=.9,NO=NUOT+IM,CH=24,SG=27;let tamJ=[0,0,80];
+const DICH=Date.parse('2027-01-01T00:00:00+07:00'),NUOT=2.2,IM=.9,NO=NUOT+IM,CH=15,SG=18;let tamJ=[0,0,80];
 const CU=['final_v7_chốt_thật.dwg','dim gõ đè','“a ơi xíu nữa xong”','deadline hôm qua','bắt điểm lệch 3 ly','cà phê thay cơm','họp tới 9 giờ tối','xref lạc mất'];
 const MOI=['khách chốt liền tay','hồ sơ sạch lỗi','về sớm ăn cơm','dim đúng từng ly','công trình lên đều','ngủ đủ giấc','xong trước deadline','cả nhà khỏe mạnh'];
 const giam=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -292,7 +292,7 @@ function veKhoi(B,T){gl.useProgram(pKhoi.p);gan(pKhoi,bK,[['g',3],['n',3],['d',3
 
 // ---- pháo hoa
 const MAU=[[1,1,1],[.88,.08,.04],[1,.92,.66],[1,1,1]],PH=[],TEN=[],MAXP=2600,dl=new Float32Array(MAXP*7);
-function phao(x,y,tu){TEN.push({x,y0:-20,y,t:0,m:MAU[Math.floor(Math.random()*MAU.length)]});if(am&&tieng)am.phao(x/W*2-1,tu?.17:.34)}
+function phao(x,y,tu){TEN.push({x,y0:-20,y,t:0,m:MAU[Math.floor(Math.random()*MAU.length)]});if(am&&tieng)am.phao(x/W*2-1,tu?.62:.85)}
 function noPhao(q){const n=130,k=.85+Math.random()*.75,m2=MAU[Math.floor(Math.random()*2)];for(let i=0;i<n&&PH.length<MAXP-10;i++){const a=i*2.399963,z=1-2*(i+.5)/n,qq=Math.sqrt(1-z*z),v=(250+Math.random()*40)*k*(i%3?1:.5);PH.push({x:q.x,y:q.y,u:Math.cos(a)*qq*v,v:z*v,t:0,d:1.1+Math.random()*.9,m:i%3?q.m:m2})}}
 function vePhao(dt){for(let i=TEN.length;i--;){const q=TEN[i];q.t+=dt;if(q.t>.75){noPhao(q);TEN.splice(i,1)}}let n=0;for(let i=PH.length;i--;){const p=PH[i];p.t+=dt;if(p.t>p.d){PH.splice(i,1);continue}const c=Math.exp(-1.9*dt);p.u*=c;p.v=p.v*c-95*dt;p.x+=p.u*dt;p.y+=p.v*dt}
   const day=(x,y,z,a,m)=>{if(n>=MAXP)return;dl.set([x*D,y*D,z*D,a,m[0],m[1],m[2]],n*7);n++};for(const q of TEN){const k=1-(1-q.t/.75)**2;for(let j=0;j<7;j++)day(q.x+Math.sin(j*2)*1.2,tron(q.y0,q.y,k)-j*7*(1-k*.7),5-j*.5,1-j*.13,[1,.97,.8])}for(const p of PH){const a=1-(p.t/p.d)**2;day(p.x,p.y,4.6*a+1.6,a,p.m);day(p.x-p.u*.03,p.y-p.v*.03,3*a+1,a*.45,p.m)}
@@ -352,7 +352,7 @@ function khung(n){
   $('#chop').style.opacity=B<0?0:B<.06?B/.06:Math.exp(-(B-.06)*4.2);
   const r=giam?0:p==='cu'&&L<4?(4-L)*1.3:p==='nuot'?6*(1-S):B>=0?16*Math.exp(-3*B):0;san.style.transform=r>.2?`translate(${(Math.random()-.5)*r}px,${(Math.random()-.5)*r}px)`:'';
   $('#ve').classList.toggle('an',L<10&&B<CH-1);
-  if(p==='moi'&&B>phaoKe&&B<CH-1){phaoKe=B+(B<34?.35+Math.random()*.75:1+Math.random());phao(W*(.08+.84*Math.random()),H*(.58+.36*Math.random()),1);if(Math.random()<.22)phao(W*(.08+.84*Math.random()),H*(.6+.32*Math.random()),1)}
+  if(p==='moi'&&B>phaoKe&&B<CH-1){phaoKe=B+(B<34?.28+Math.random()*.5:1+Math.random());phao(W*(.08+.84*Math.random()),H*(.58+.36*Math.random()),1);if(Math.random()<.22)phao(W*(.08+.84*Math.random()),H*(.6+.32*Math.random()),1)}
   // vẽ
   gl.disable(gl.BLEND);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.viewport(0,0,fw,fh);gl.useProgram(pNen.p);gan(pNen,bQ,[['a',2]],2);const u=pNen.u,sx=fw/W;gl.uniform2f(u.uR,fw,fh);gl.uniform2f(u.uC,nC[0]*sx,(H-nC[1])*sx);gl.uniform1f(u.uT,T%3000);gl.uniform1f(u.uJ,J);gl.uniform1f(u.uK,uk);gl.uniform1f(u.uM,muot(CH+.4,SG-.2,B));gl.uniform1f(u.uS,S);gl.uniform1f(u.uB,B);gl.drawArrays(gl.TRIANGLES,0,3);
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);gl.useProgram(pChep.p);gl.bindTexture(gl.TEXTURE_2D,tex);gan(pChep,bQ,[['a',2]],2);gl.drawArrays(gl.TRIANGLES,0,3);tatA();
