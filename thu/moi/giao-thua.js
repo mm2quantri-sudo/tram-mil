@@ -95,5 +95,5 @@
         const nghe = b('Nghe thử từ chỗ này', () => { if (ngheThu) { tatThu(); nghe.textContent = 'Nghe thử từ chỗ này'; return; } ngheThu = ac.createBufferSource(); ngheThu.buffer = a; ngheThu.connect(ac.destination); ngheThu.start(0, moc, 24); ngheThu.onended = () => { nghe.textContent = 'Nghe thử từ chỗ này'; ngheThu = null; }; nghe.textContent = 'Dừng'; }), dung = b('Dùng bài này', async () => { tatThu(); await kho((s) => s.put({ b: t, ten: t.name.replace(/\.[^.]+$/, ''), moc, nhip: d.nhip }, 'bai')); boNap(); chinh.replaceChildren(); hien(); }); ten.textContent = t.name; chinh.append(so, r, nghe, dung); dung.style.cssText = 'background:#C8140A;border-color:#FF6A58;color:#fff'; } catch (e) { ten.textContent = 'File này không đọc được, chọn file mp3 khác giúp Mil.'; } };
     hien().then((b) => { if (!b) return; const e = document.createElement('button'); e.type = 'button'; e.textContent = 'Bỏ bài này, về nhạc sẵn'; e.onclick = async () => { await kho((s) => s.delete('bai')); boNap(); e.remove(); hien(); }; chinh.append(e); }); return o; }
   kho((s) => s.get('chao')).then((x) => { chaoGiu = x || null; }).catch(() => { });
-  setInterval(nhip, 1000); nhip(); if (window.GT_THU) setTimeout(() => { if (!bang && !tap) moBang(); }, 1800);
+  setInterval(nhip, 1000); nhip(); 
 })();
