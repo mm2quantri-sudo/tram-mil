@@ -10,4 +10,4 @@ const q=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement
 function hoi(t){t=t.trim();if(!t)return;const a=D[t],ta=el('div','ta');if(a){if(a[0])ta.append(el('div','gi',a[0]));const d=el('div','',a[1]);d.style.whiteSpace='pre-line';ta.append(d)}else ta.append(el('div','','Câu này cần kiến trúc sư trả lời trực tiếp.'));q('.hd').replaceChildren(el('p','cu',t),ta);q('.hi input').value='';ta.scrollIntoView({block:'nearest',behavior:'smooth'})}
 q('.hi').onsubmit=e=>{e.preventDefault();hoi(q('.hi input').value)};for(const k in D){const b=el('button','',k);b.type='button';b.onclick=()=>hoi(k);q('.bb').append(b)}
 window.MM2CHAT={k:(location.hash.match(/k=([\w-]+)/)||[])[1]||'',thu:true};
-</script><script src="chat.js?v=1"></script></body></html>
+</script><script src="chat.js?v=2"></script></body></html>
