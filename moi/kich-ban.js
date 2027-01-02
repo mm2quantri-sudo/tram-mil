@@ -1,0 +1,4 @@
+// Nút và lớp phủ của không gian kịch bản, nằm trong Trạm nên cuộc nói chuyện với Mil không bị ngắt
+(() => { let o = null; const B = document.body, mo = () => { if (!o) { o = document.createElement('iframe'); o.src = 'kich-ban/'; o.title = 'Kịch bản'; o.allow = 'clipboard-write; clipboard-read'; o.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:950;background:#E4E7E8'; B.append(o); } o.hidden = false; o.style.display = 'block'; };
+  addEventListener('message', (e) => { if (e.origin === location.origin && e.data === 'mil-kb-dong' && o) o.style.display = 'none'; });
+  const b = Object.assign(document.createElement('button'), { type: 'button', id: 'kichbann', textContent: 'Kiên Kỳ Kục', onclick: mo }), f = document.querySelector('#mocong'); if (f) f.prepend(b); })();
